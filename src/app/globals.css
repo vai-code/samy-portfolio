@@ -224,3 +224,63 @@ main{background:radial-gradient(ellipse at 78% 13%,rgba(26,117,207,.10),transpar
   .contact-form{padding:17px}
   .resume-placeholder{white-space:normal}
 }
+
+
+/* VAIRAVASAMY signature motion system — subtle depth, fluid movement, no template-like effects */
+:root{--motion-ease:cubic-bezier(.22,.75,.22,1)}
+html{scroll-behavior:smooth}
+::selection{background:#398fe866;color:#fff}
+.site-header{backdrop-filter:blur(16px)}
+.brand-mark{box-shadow:0 0 22px #398fe833;transition:transform .45s var(--motion-ease),box-shadow .45s}
+.brand:hover .brand-mark{transform:rotate(-12deg) scale(1.08);box-shadow:0 0 30px #398fe866}
+.nav a{position:relative}
+.nav a:not(.nav-cta):after{content:"";position:absolute;left:0;right:100%;bottom:-8px;height:1px;background:linear-gradient(90deg,#62a6ff,#6bd5e8);transition:right .35s var(--motion-ease)}
+.nav a:not(.nav-cta):hover:after{right:0}
+.hero-copy{animation:signature-rise .9s var(--motion-ease) both}
+.hero-art{transform-style:preserve-3d}
+.portrait-halo{animation:halo-breathe 7s ease-in-out infinite}
+.portrait-orbit-one{animation:orbit-spin 28s linear infinite}
+.portrait-orbit-two{animation:orbit-spin-reverse 36s linear infinite}
+.portrait-frame{transform:translateZ(28px);transition:filter .6s,transform .6s var(--motion-ease)}
+.hero-art:hover .portrait-frame{transform:translateY(-7px) translateZ(38px);filter:drop-shadow(0 22px 35px #0879df25)}
+.portrait-tag{animation:tag-drift 6s ease-in-out infinite}
+.section-heading{transform-style:preserve-3d}
+.skill-card{position:relative;overflow:hidden;transform:perspective(800px) translateZ(0);transition:transform .45s var(--motion-ease),border-color .35s,background .35s,box-shadow .45s}
+.skill-card:before{content:"";position:absolute;inset:-80% auto -80% -45%;width:35%;transform:rotate(22deg);background:linear-gradient(90deg,transparent,#a9d8ff18,transparent);transition:left .7s var(--motion-ease)}
+.skill-card:hover{transform:perspective(800px) rotateX(3deg) rotateY(-3deg) translateY(-7px);border-color:#559bd8;box-shadow:0 18px 35px #0005,0 0 24px #2e8bdb16;background:linear-gradient(145deg,#142943,#0b1627)}
+.skill-card:hover:before{left:125%}
+.skill-icon{transition:transform .4s var(--motion-ease),background .4s}
+.skill-card:hover .skill-icon{transform:translateY(-3px) rotate(-8deg);background:#234d78}
+.skill-meter i{transform-origin:left;transition:filter .35s,box-shadow .35s}
+.skill-card:hover .skill-meter i{filter:brightness(1.35);box-shadow:0 0 12px #64b7ff99}
+.project-card{transform-style:preserve-3d;transition:transform .55s var(--motion-ease),border-color .4s,box-shadow .55s}
+.project-card:hover{transform:perspective(1400px) rotateX(1deg) rotateY(-1deg) translateY(-6px);border-color:#477eb5;box-shadow:0 28px 65px #0006,0 0 32px #236cb51c}
+.project-visual{isolation:isolate}
+.project-orb{animation:orb-breathe 8s ease-in-out infinite}
+.orb-two{animation-delay:-4s}
+.mock-browser{transition:transform .65s var(--motion-ease),box-shadow .65s}
+.project-card:hover .mock-browser{transform:rotate(-1deg) translateY(-7px) scale(1.025);box-shadow:0 35px 75px #000b}
+.repo-card,.education-card,.achievement-panel,.resume-card,.contact-form{transition:transform .4s var(--motion-ease),border-color .35s,box-shadow .4s}
+.repo-card:hover,.education-card:hover,.achievement-panel:hover{transform:translateY(-5px);border-color:#477eb5;box-shadow:0 16px 35px #0004}
+.timeline-icon{transition:transform .4s var(--motion-ease),box-shadow .4s}
+.timeline-item:hover .timeline-icon{transform:rotate(-8deg) scale(1.08);box-shadow:0 0 22px #398fe844}
+.button{transition:transform .35s var(--motion-ease),box-shadow .35s,border-color .35s}
+.button-primary:hover{transform:translateY(-4px) scale(1.025)}
+.contact-form:focus-within{border-color:#477eb5;box-shadow:0 15px 45px #0004}
+.contact-form input,.contact-form textarea{transition:border-color .25s,box-shadow .25s,background .25s}
+.footer .brand-mark{animation:footer-pulse 5s ease-in-out infinite}
+@keyframes signature-rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@keyframes halo-breathe{0%,100%{opacity:.72;transform:scale(.94)}50%{opacity:1;transform:scale(1.08)}}
+@keyframes orbit-spin{from{rotate:0deg}to{rotate:360deg}}
+@keyframes orbit-spin-reverse{from{rotate:360deg}to{rotate:0deg}}
+@keyframes tag-drift{0%,100%{translate:0 0}50%{translate:0 -7px}}
+@keyframes orb-breathe{0%,100%{scale:.96;opacity:.72}50%{scale:1.04;opacity:1}}
+@keyframes footer-pulse{0%,100%{box-shadow:0 0 0 #398fe800}50%{box-shadow:0 0 22px #398fe855}}
+@media(max-width:800px){
+  .skill-card:hover{transform:translateY(-3px)}
+  .project-card:hover{transform:translateY(-3px)}
+  .portrait-frame{transform:none}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
