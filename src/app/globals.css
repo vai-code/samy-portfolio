@@ -1,7 +1,4 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
 :root{--bg:#080d18;--panel:#0e1728;--panel2:#111e32;--text:#eef4ff;--muted:#8998b1;--blue:#62a6ff;--cyan:#6bd5e8;--line:rgba(151,178,220,.14)}
 *{box-sizing:border-box;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;overflow-x:hidden}
