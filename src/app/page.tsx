@@ -1,18 +1,33 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { ArrowDown, ArrowUpRight, Github, Linkedin, Mail, Phone, Code2, Layers3, Sparkles, Menu, X, ExternalLink, GraduationCap, MapPin } from "lucide-react";
+import { FormEvent, useEffect, useState } from "react";
+import {
+  ArrowDown, ArrowUpRight, Github, Linkedin, Mail, Phone, Code2, Layers3,
+  Sparkles, Menu, X, ExternalLink, GraduationCap, Download, Award, Briefcase,
+  Star, GitFork, Send, MapPin, Globe, Database, Terminal, Monitor
+} from "lucide-react";
 
-const skills = ["Next.js", "React.js", "TypeScript", "Supabase", "GitHub", "Vercel"];
+const skills = [
+  { name: "Next.js", group: "Frontend", icon: Globe, level: "Building" },
+  { name: "React.js", group: "Frontend", icon: Code2, level: "Building" },
+  { name: "TypeScript", group: "Language", icon: Terminal, level: "Learning" },
+  { name: "Supabase", group: "Backend & Database", icon: Database, level: "Building" },
+  { name: "GitHub", group: "Tools", icon: Github, level: "Using" },
+  { name: "Vercel", group: "Deployment", icon: Monitor, level: "Using" },
+];
 const links = [
   { label: "GitHub", href: "https://github.com/vai-code", icon: Github },
   { label: "LinkedIn", href: "https://www.linkedin.com/in/vairavasamy-r-41933a3a9/", icon: Linkedin },
   { label: "Email", href: "mailto:vairavasamyabi123@gmail.com", icon: Mail },
 ];
+type Repo = { id: number; name: string; description: string | null; html_url: string; stargazers_count: number; forks_count: number; language: string | null };
 
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [typed, setTyped] = useState("");
+  const [repos, setRepos] = useState<Repo[]>([]);
+  const [githubLoading, setGithubLoading] = useState(true);
+  const [githubError, setGithubError] = useState(false);
   const role = "AI Developer & Web Developer";
 
   useEffect(() => {
@@ -25,7 +40,28 @@ export default function Home() {
     return () => window.clearInterval(timer);
   }, []);
 
+  useEffect(() => {
+    fetch("https://api.github.com/users/vai-code/repos?sort=updated&per_page=6")
+      .then((response) => {
+        if (!response.ok) throw new Error("GitHub request failed");
+        return response.json();
+      })
+      .then((data: Repo[]) => setRepos(data.filter((repo) => repo.name !== "samy-portfolio").slice(0, 4)))
+      .catch(() => setGithubError(true))
+      .finally(() => setGithubLoading(false));
+  }, []);
+
   const closeMenu = () => setMenuOpen(false);
+  const handleContact = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const form = new FormData(event.currentTarget);
+    const name = String(form.get("name") || "");
+    const email = String(form.get("email") || "");
+    const message = String(form.get("message") || "");
+    const subject = encodeURIComponent("Portfolio enquiry from " + name);
+    const body = encodeURIComponent("Name: " + name + "\nEmail: " + email + "\n\n" + message);
+    window.location.href = "mailto:vairavasamyabi123@gmail.com?subject=" + subject + "&body=" + body;
+  };
 
   return (
     <main>
@@ -35,18 +71,18 @@ export default function Home() {
         <a href="#home" className="brand" onClick={closeMenu}><span className="brand-mark">V</span><span>VAIRAVASAMY</span></a>
         <button className="mobile-toggle" aria-label="Toggle navigation" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <Menu />}</button>
         <nav className={menuOpen ? "nav nav-open" : "nav"}>
-          {[["Home","#home"],["About","#about"],["Skills","#skills"],["Projects","#projects"],["Contact","#contact"]].map(([label,href]) => <a key={label} href={href} onClick={closeMenu}>{label}</a>)}
+          {[["Home","#home"],["About","#about"],["Skills","#skills"],["Projects","#projects"],["GitHub","#github"],["Education","#education"],["Contact","#contact"]].map(([label,href]) => <a key={label} href={href} onClick={closeMenu}>{label}</a>)}
           <a className="nav-cta" href="#contact" onClick={closeMenu}>Let&apos;s talk <ArrowUpRight size={15}/></a>
         </nav>
       </header>
 
       <section className="hero section-wrap" id="home">
         <div className="hero-copy">
-          <div className="eyebrow"><span className="status-dot"/> AVAILABLE FOR OPPORTUNITIES</div>
+          <div className="eyebrow"><span className="status-dot"/> OPEN TO LEARNING & OPPORTUNITIES</div>
           <p className="hero-kicker">HELLO, I&apos;M</p>
           <h1>Vairavasamy <span>R.</span></h1>
           <div className="role-line"><span>{typed}</span><i /></div>
-          <p className="hero-description">Turning ideas into innovative solutions with AI & technology. I build thoughtful digital experiences and practical web products, blending modern development with a curiosity for artificial intelligence.</p>
+          <p className="hero-description">I am an Artificial Intelligence and Data Science student interested in building useful web products and exploring practical AI applications. I enjoy learning by creating, testing, and improving real-world ideas.</p>
           <div className="hero-actions">
             <a className="button button-primary" href="#projects">Explore my work <ArrowUpRight size={17}/></a>
             <a className="button button-ghost" href="#contact">Get in touch <Mail size={16}/></a>
@@ -56,7 +92,7 @@ export default function Home() {
 
         <div className="hero-art" aria-label="Portrait of Vairavasamy">
           <div className="portrait-halo"/><div className="portrait-orbit portrait-orbit-one"/><div className="portrait-orbit portrait-orbit-two"/>
-          <div className="portrait-frame"><img src="/4C40BA6B-A630-4A6D-A399-59C32F4B7820.png" alt="Vairavasamy wearing a white shirt" /></div>
+          <div className="portrait-frame"><img src="/4C40BA6B-A630-4A6D-A399-59C32F4B7820.png" alt="Vairavasamy portrait" /></div>
           <div className="portrait-tag"><span className="status-dot"/><div><strong>Dream · Code · Build</strong><small>AI &amp; Web Development</small></div></div>
           <div className="portrait-caption">VAIRAVASAMY R. <span>AI &amp; WEB DEVELOPER</span></div>
         </div>
@@ -64,25 +100,73 @@ export default function Home() {
       </section>
 
       <section className="about section-wrap" id="about">
-        <div className="section-heading"><span className="section-index">01 / ABOUT</span><h2>Curious mind.<br/><span>Builder&apos;s mindset.</span></h2></div>
-        <div className="about-content"><p className="about-lead">I&apos;m a third-year Artificial Intelligence and Data Science student who enjoys turning ideas into useful digital products.</p><p className="body-copy">My interests sit at the intersection of web development and AI. I enjoy learning by building, solving real problems, and improving a product one thoughtful detail at a time.</p><div className="education-card"><div className="education-icon"><GraduationCap size={22}/></div><div><small>EDUCATION</small><strong>B.Tech — Artificial Intelligence &amp; Data Science</strong><span>Jeppiaar Institute of Technology · 3rd Year</span></div></div></div>
+        <div className="section-heading"><span className="section-index">01 / ABOUT ME</span><h2>Curious mind.<br/><span>Builder&apos;s mindset.</span></h2></div>
+        <div className="about-content">
+          <p className="about-lead">Hello! I&apos;m Vairavasamy, a third-year B.Tech Artificial Intelligence and Data Science student at Jeppiaar Institute of Technology.</p>
+          <p className="body-copy">I am interested in web development, modern technology, and practical AI. I like turning ideas into useful digital experiences, learning new tools through hands-on work, and improving projects step by step. My current focus is strengthening my development skills and building projects that solve everyday problems.</p>
+          <div className="about-pills"><span><Code2 size={14}/> Learn by building</span><span><Sparkles size={14}/> Curious about AI</span><span><Layers3 size={14}/> Product-focused</span></div>
+        </div>
       </section>
 
       <section className="skills section-wrap" id="skills">
-        <div className="section-heading"><span className="section-index">02 / TOOLKIT</span><h2>Tools I use to<br/><span>bring ideas to life.</span></h2></div>
-        <div className="skills-panel"><div className="skills-top"><span>TECHNOLOGIES &amp; TOOLS</span><span className="skills-count">06 CORE SKILLS</span></div><div className="skill-grid">{skills.map((skill,index)=><div className="skill-item" key={skill}><span className="skill-number">0{index+1}</span><strong>{skill}</strong><ArrowUpRight size={16}/></div>)}</div><p className="skills-note"><Sparkles size={15}/> Growing every day through hands-on projects and experimentation.</p></div>
+        <div className="section-heading"><span className="section-index">02 / TECHNICAL SKILLS</span><h2>Tools I use to<br/><span>bring ideas to life.</span></h2><p className="body-copy">A growing toolkit built through coursework, practice, and personal projects.</p></div>
+        <div className="skills-panel">
+          <div className="skills-top"><span>TECHNOLOGIES &amp; TOOLS</span><span className="skills-count">06 SKILLS</span></div>
+          <div className="skill-cards">{skills.map((skill,index)=>{const Icon=skill.icon;return <div className="skill-card" key={skill.name}><div className="skill-card-top"><span className="skill-icon"><Icon size={19}/></span><span className="skill-number">0{index+1}</span></div><strong>{skill.name}</strong><small>{skill.group}</small><div className="skill-meter"><i style={{width:skill.level==="Learning"?"38%":skill.level==="Using"?"58%":"68%"}}/></div><em>{skill.level}</em></div>})}</div>
+          <p className="skills-note"><Sparkles size={15}/> Skill indicators represent current learning focus, not formal test scores.</p>
+        </div>
       </section>
 
       <section className="projects section-wrap" id="projects">
-        <div className="section-heading"><span className="section-index">03 / SELECTED WORK</span><h2>Built with curiosity.<br/><span>Made to be useful.</span></h2></div>
+        <div className="section-heading"><span className="section-index">03 / PROJECTS</span><h2>Built with curiosity.<br/><span>Made to be useful.</span></h2></div>
         <article className="project-card">
           <div className="project-visual"><div className="project-orb orb-one"/><div className="project-orb orb-two"/><div className="mock-browser"><div className="mock-bar"><i/><i/><i/><span>skanda-paniyaram.vercel.app</span></div><div className="mock-body"><div className="mock-brand">SKANDA <b>✦</b></div><div className="mock-title">Freshly made.<br/><em>Happily served.</em></div><div className="mock-chips"><span>PANIYARAM</span><span>MOMOS</span><span>JUICES</span></div><div className="mock-order">ORDER NOW <ArrowUpRight size={12}/></div></div></div><span className="visual-caption">01 — FOOD &amp; COMMERCE</span></div>
-          <div className="project-info"><div className="project-meta"><span>FEATURED PROJECT</span><span>2026</span></div><h3>Skanda<br/>Paniyaram Cafe</h3><p>A QR-based digital ordering experience for a cafe, with customer ordering, pickup flow, and an admin dashboard designed to simplify daily operations.</p><div className="project-tags"><span>Next.js</span><span>Supabase</span><span>Vercel</span><span>TypeScript</span></div><a className="project-link" href="https://skanda-paniyaram.vercel.app" target="_blank" rel="noreferrer">View live project <ArrowUpRight size={17}/></a></div>
+          <div className="project-info"><div className="project-meta"><span>FEATURED PROJECT</span><span>2026</span></div><h3>Skanda<br/>Paniyaram Cafe</h3><p>A QR-based digital ordering website for a cafe, featuring customer ordering, pickup flow, order tracking, and an admin dashboard to support daily shop operations.</p><div className="project-tags"><span>Next.js</span><span>Supabase</span><span>Vercel</span><span>TypeScript</span></div><a className="project-link" href="https://skanda-paniyaram.vercel.app" target="_blank" rel="noreferrer">View live project <ArrowUpRight size={17}/></a></div>
         </article>
       </section>
 
+      <section className="github-section section-wrap" id="github">
+        <div className="section-heading"><span className="section-index">04 / GITHUB</span><h2>Code, commits<br/><span>&amp; continuous learning.</span></h2><p className="body-copy">Recent public repositories from my GitHub profile.</p></div>
+        <div className="github-content">
+          <a className="github-profile-card" href="https://github.com/vai-code" target="_blank" rel="noreferrer"><span className="github-avatar">V</span><span><strong>vai-code</strong><small>View GitHub profile</small></span><ArrowUpRight size={19}/></a>
+          {githubLoading && <p className="github-state">Loading public repositories…</p>}
+          {githubError && <p className="github-state">GitHub repositories could not load right now. Visit my profile to see the latest work.</p>}
+          {!githubLoading && !githubError && repos.length===0 && <p className="github-state">No public repositories to display yet. More projects coming soon.</p>}
+          <div className="repo-grid">{repos.map(repo=><a className="repo-card" href={repo.html_url} key={repo.id} target="_blank" rel="noreferrer"><div className="repo-title"><Github size={16}/><strong>{repo.name}</strong><ExternalLink size={14}/></div><p>{repo.description || "A public project from my GitHub profile."}</p><div className="repo-meta">{repo.language && <span><i/> {repo.language}</span>}<span><Star size={13}/> {repo.stargazers_count}</span><span><GitFork size={13}/> {repo.forks_count}</span></div></a>)}</div>
+          <a className="text-link" href="https://github.com/vai-code?tab=repositories" target="_blank" rel="noreferrer">Explore all repositories <ArrowUpRight size={16}/></a>
+        </div>
+      </section>
+
+      <section className="education section-wrap" id="education">
+        <div className="section-heading"><span className="section-index">05 / EDUCATION & EXPERIENCE</span><h2>Learning today.<br/><span>Building for tomorrow.</span></h2></div>
+        <div className="timeline">
+          <article className="timeline-item"><span className="timeline-icon"><GraduationCap size={20}/></span><div><small>EDUCATION · CURRENT</small><h3>B.Tech — Artificial Intelligence &amp; Data Science</h3><p>Jeppiaar Institute of Technology</p><span className="timeline-note">3rd Year</span></div></article>
+          <article className="timeline-item"><span className="timeline-icon"><Briefcase size={20}/></span><div><small>PROJECT EXPERIENCE</small><h3>Independent Project Builder</h3><p>Learning through the design and development of personal web projects, including the Skanda Paniyaram Cafe ordering platform.</p></div></article>
+        </div>
+      </section>
+
+      <section className="achievements section-wrap" id="achievements">
+        <div className="section-heading"><span className="section-index">06 / CERTIFICATIONS & ACHIEVEMENTS</span><h2>Progress worth<br/><span>documenting.</span></h2></div>
+        <div className="achievement-panel"><span className="achievement-icon"><Award size={24}/></span><div><h3>Certifications &amp; achievements</h3><p>Verified certificates and achievements will be added here as they are shared. I keep this section accurate rather than listing unverified credentials.</p></div></div>
+      </section>
+
+      <section className="resume-section section-wrap" id="resume">
+        <div className="resume-card"><div><span className="section-index">07 / RESUME</span><h2>Want the details?<br/><span>Let&apos;s share my resume.</span></h2><p>A downloadable resume PDF can be added here once the latest file is ready.</p></div><span className="resume-placeholder"><Download size={20}/> Resume PDF coming soon</span></div>
+      </section>
+
       <section className="contact section-wrap" id="contact">
-        <div className="section-index">04 / CONTACT</div><div className="contact-layout"><div><h2>Have an idea?<br/><span>Let&apos;s build it.</span></h2><p className="body-copy">I&apos;m always open to connecting, learning, and exploring meaningful opportunities.</p></div><div className="contact-links"><a href="mailto:vairavasamyabi123@gmail.com"><span className="contact-icon"><Mail size={18}/></span><span><small>EMAIL ME</small><strong>vairavasamyabi123@gmail.com</strong></span><ArrowUpRight size={18}/></a><a href="tel:+916383942794"><span className="contact-icon"><Phone size={18}/></span><span><small>CALL ME</small><strong>+91 63839 42794</strong></span><ArrowUpRight size={18}/></a><a href="https://github.com/vai-code" target="_blank" rel="noreferrer"><span className="contact-icon"><Github size={18}/></span><span><small>GITHUB</small><strong>github.com/vai-code</strong></span><ArrowUpRight size={18}/></a><a href="https://www.linkedin.com/in/vairavasamy-r-41933a3a9/" target="_blank" rel="noreferrer"><span className="contact-icon"><Linkedin size={18}/></span><span><small>LINKEDIN</small><strong>Connect with me</strong></span><ArrowUpRight size={18}/></a></div></div>
+        <div className="section-index">08 / CONTACT</div>
+        <div className="contact-layout">
+          <div><h2>Have an idea?<br/><span>Let&apos;s build it.</span></h2><p className="body-copy">I&apos;m open to connecting, learning, and exploring meaningful opportunities. Send me a message.</p>
+            <div className="contact-links">
+              <a href="mailto:vairavasamyabi123@gmail.com"><span className="contact-icon"><Mail size={18}/></span><span><small>EMAIL ME</small><strong>vairavasamyabi123@gmail.com</strong></span><ArrowUpRight size={18}/></a>
+              <a href="tel:+916383942794"><span className="contact-icon"><Phone size={18}/></span><span><small>CALL ME</small><strong>+91 63839 42794</strong></span><ArrowUpRight size={18}/></a>
+              <a href="https://github.com/vai-code" target="_blank" rel="noreferrer"><span className="contact-icon"><Github size={18}/></span><span><small>GITHUB</small><strong>github.com/vai-code</strong></span><ArrowUpRight size={18}/></a>
+              <a href="https://www.linkedin.com/in/vairavasamy-r-41933a3a9/" target="_blank" rel="noreferrer"><span className="contact-icon"><Linkedin size={18}/></span><span><small>LINKEDIN</small><strong>Connect with me</strong></span><ArrowUpRight size={18}/></a>
+            </div>
+          </div>
+          <form className="contact-form" onSubmit={handleContact}><label>Your name<input name="name" required placeholder="Enter your name"/></label><label>Your email<input name="email" type="email" required placeholder="you@example.com"/></label><label>Your message<textarea name="message" required rows={5} placeholder="Tell me about your idea…"/></label><button className="button button-primary" type="submit">Send message <Send size={16}/></button><small>Opens your email app with the message ready to send.</small></form>
+        </div>
       </section>
       <footer className="footer section-wrap"><a href="#home" className="brand"><span className="brand-mark">V</span><span>VAIRAVASAMY</span></a><span>Designed &amp; built with curiosity.</span><span>© 2026 VAIRAVASAMY R.</span></footer>
     </main>
