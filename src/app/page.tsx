@@ -65,7 +65,7 @@ export default function Home() {
 
       <section className="about section-wrap" id="about">
         <div className="section-heading"><span className="section-index">01 / ABOUT</span><h2>Curious mind.<br/><span>Builder&apos;s mindset.</span></h2></div>
-        <div className="about-content"><p className="about-lead">I&apos;m a third-year Artificial Intelligence and Data Science student who enjoys turning ideas into useful digital products.</p><p className="body-copy">My interests sit at the intersection of web development and AI. I enjoy learning by building, solving real problems, and improving a product one thoughtful detail at a time.</p><div className="education-card"><div className="education-icon"><GraduationCap size={22}/></div><div><small>EDUCATION</small><strong>B.Tech — Artificial Intelligence &amp; Data Science</strong><span>Jeppiaar Institute of Technology · 3rd Year</span><span>Anna University Affiliated</span></div></div></div>
+        <div className="about-content"><p className="about-lead">I&apos;m a third-year Artificial Intelligence and Data Science student who enjoys turning ideas into useful digital products.</p><p className="body-copy">My interests sit at the intersection of web development and AI. I enjoy learning by building, solving real problems, and improving a product one thoughtful detail at a time.</p><div className="education-card"><div className="education-icon"><GraduationCap size={22}/></div><div><small>EDUCATION</small><strong>B.Tech — Artificial Intelligence &amp; Data Science</strong><span>Jeppiaar Institute of Technology · 3rd Year</span></div></div></div>
       </section>
 
       <section className="skills section-wrap" id="skills">
