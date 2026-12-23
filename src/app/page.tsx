@@ -56,7 +56,7 @@ export default function Home() {
 
         <div className="hero-art" aria-label="Portrait of Vairavasamy">
           <div className="portrait-halo"/><div className="portrait-orbit portrait-orbit-one"/><div className="portrait-orbit portrait-orbit-two"/>
-          <div className="portrait-frame"><img src="/C347BED8-1D9C-42BD-8616-93CFF64C3EB6.png" alt="Vairavasamy wearing a white shirt" /></div>
+          <div className="portrait-frame"><img src="/4C40BA6B-A630-4A6D-A399-59C32F4B7820.png" alt="Vairavasamy wearing a white shirt" /></div>
           <div className="portrait-tag"><span className="status-dot"/><div><strong>Dream · Code · Build</strong><small>AI &amp; Web Development</small></div></div>
           <div className="portrait-caption">VAIRAVASAMY R. <span>AI &amp; WEB DEVELOPER</span></div>
         </div>
