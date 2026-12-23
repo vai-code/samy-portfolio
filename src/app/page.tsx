@@ -46,7 +46,7 @@ export default function Home() {
           <p className="hero-kicker">HELLO, I&apos;M</p>
           <h1>Vairavasamy <span>R.</span></h1>
           <div className="role-line"><span>{typed}</span><i /></div>
-          <p className="hero-description">I build thoughtful digital experiences and practical web products, blending modern development with a curiosity for artificial intelligence.</p>
+          <p className="hero-description">Turning ideas into innovative solutions with AI & technology. I build thoughtful digital experiences and practical web products, blending modern development with a curiosity for artificial intelligence.</p>
           <div className="hero-actions">
             <a className="button button-primary" href="#projects">Explore my work <ArrowUpRight size={17}/></a>
             <a className="button button-ghost" href="#contact">Get in touch <Mail size={16}/></a>
@@ -54,26 +54,11 @@ export default function Home() {
           <div className="social-row">{links.map(({label,href,icon:Icon}) => <a key={label} href={href} target={label === "Email" ? undefined : "_blank"} rel="noreferrer" aria-label={label}><Icon size={18}/></a>)}</div>
         </div>
 
-        <div className="hero-art" aria-label="Abstract 3D digital workspace illustration">
-          <div className="orbit orbit-a"/><div className="orbit orbit-b"/>
-          <div className="art-glow"/>
-          <div className="code-window">
-            <div className="window-top"><div className="window-dots"><i/><i/><i/></div><span>creative_space.tsx</span><span className="window-lock">⌘</span></div>
-            <div className="code-content">
-              <div className="code-line"><span className="line-no">01</span><span className="code-purple">const</span> <span className="code-blue">developer</span> = {"{"}</div>
-              <div className="code-line indent"><span className="line-no">02</span><span className="code-cyan">name</span>: <span className="code-green">&quot;Vairavasamy&quot;</span>,</div>
-              <div className="code-line indent"><span className="line-no">03</span><span className="code-cyan">focus</span>: <span className="code-green">&quot;AI + Web&quot;</span>,</div>
-              <div className="code-line indent"><span className="line-no">04</span><span className="code-cyan">build</span>: <span className="code-purple">true</span>,</div>
-              <div className="code-line"><span className="line-no">05</span>{"}"};</div>
-              <div className="code-spacer"/>
-              <div className="code-line"><span className="line-no">06</span><span className="code-muted">// turning ideas into reality</span></div>
-              <div className="code-line"><span className="line-no">07</span><span className="code-blue">createSomethingGreat</span>();<b className="cursor-block"/></div>
-            </div>
-          </div>
-          <div className="float-card float-card-top"><span className="float-icon"><Code2 size={17}/></span><div><strong>Clean code</strong><small>Built with purpose</small></div></div>
-          <div className="float-card float-card-bottom"><span className="float-icon violet"><Sparkles size={17}/></span><div><strong>Always learning</strong><small>AI · Web · Innovation</small></div></div>
-          <div className="art-base"><div className="base-line"/></div>
-          <div className="art-label">DIGITAL WORKSPACE <span>01 / 01</span></div>
+        <div className="hero-art" aria-label="Portrait of Vairavasamy">
+          <div className="portrait-halo"/><div className="portrait-orbit portrait-orbit-one"/><div className="portrait-orbit portrait-orbit-two"/>
+          <div className="portrait-frame"><img src="/vairavasamy-profile.jpg" alt="Vairavasamy wearing a white shirt" /></div>
+          <div className="portrait-tag"><span className="status-dot"/><div><strong>Dream · Code · Build</strong><small>AI &amp; Web Development</small></div></div>
+          <div className="portrait-caption">VAIRAVASAMY R. <span>AI &amp; WEB DEVELOPER</span></div>
         </div>
         <a className="scroll-hint" href="#about"><span>SCROLL TO EXPLORE</span><ArrowDown size={15}/></a>
       </section>
