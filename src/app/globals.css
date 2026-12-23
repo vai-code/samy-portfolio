@@ -148,3 +148,79 @@ main{background:radial-gradient(ellipse at 78% 13%,rgba(26,117,207,.10),transpar
     padding:10px 12px;
   }
 }
+
+
+/* Expanded portfolio sections */
+.about-pills{display:flex;flex-wrap:wrap;gap:9px;margin-top:25px}
+.about-pills span{display:inline-flex;align-items:center;gap:8px;padding:9px 12px;border:1px solid var(--line);border-radius:30px;color:#a9bfdc;font-size:11px}
+.about-pills svg{color:var(--blue)}
+.skills .section-heading .body-copy{margin-top:20px}
+.skill-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
+.skill-card{min-width:0;padding:17px 14px;background:#0b1729;border:1px solid var(--line);border-radius:8px}
+.skill-card-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.skill-icon{width:36px;height:36px;display:grid;place-items:center;border-radius:8px;background:#17365a;color:#8fc4ff}
+.skill-number{font:10px 'DM Mono';color:#526b8d}
+.skill-card strong,.skill-card small,.skill-card em{display:block}
+.skill-card strong{font:600 13px Manrope;color:#e4efff}
+.skill-card small{font-size:10px;color:#8297b5;margin-top:5px}
+.skill-meter{height:4px;background:#1b2a40;border-radius:5px;margin-top:17px;overflow:hidden}
+.skill-meter i{display:block;height:100%;background:linear-gradient(90deg,#347ed0,#73c6e7);border-radius:5px}
+.skill-card em{font:9px 'DM Mono';font-style:normal;color:#80a9d5;margin-top:8px}
+.github-section,.education,.achievements{padding-top:100px;padding-bottom:100px;border-top:1px solid var(--line);display:grid;grid-template-columns:.85fr 1.15fr;gap:70px}
+.github-section .section-heading .body-copy{margin-top:20px}
+.github-content{min-width:0}
+.github-profile-card{display:flex;align-items:center;gap:14px;padding:18px;background:linear-gradient(110deg,#12233b,#0c1627);border:1px solid var(--line);border-radius:9px}
+.github-avatar{width:42px;height:42px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(135deg,#327fc9,#6ab6e5);color:#061426;font:800 20px Manrope}
+.github-profile-card>span:nth-child(2){flex:1}
+.github-profile-card strong,.github-profile-card small{display:block}
+.github-profile-card strong{font:700 14px Manrope}
+.github-profile-card small{font-size:10px;color:var(--muted);margin-top:4px}
+.github-profile-card>svg{color:var(--blue)}
+.repo-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:13px}
+.repo-card{padding:17px;background:#0b1525;border:1px solid var(--line);border-radius:8px;transition:.2s;min-width:0}
+.repo-card:hover{border-color:#4c8dce;transform:translateY(-2px)}
+.repo-title{display:flex;align-items:center;gap:8px;color:#91bce9}
+.repo-title strong{flex:1;min-width:0;overflow-wrap:anywhere;font:600 12px Manrope;color:#e4efff}
+.repo-card p{min-height:40px;color:#91a2bb;font-size:11px;line-height:1.6}
+.repo-meta{display:flex;gap:13px;flex-wrap:wrap;color:#8095b2;font:9px 'DM Mono'}
+.repo-meta span{display:flex;align-items:center;gap:4px}
+.repo-meta i{width:7px;height:7px;border-radius:50%;background:#69b9e8}
+.github-state{padding:15px;color:#8fa5c4;font-size:12px;border:1px dashed var(--line);border-radius:8px}
+.text-link{display:inline-flex;align-items:center;gap:9px;margin-top:20px;color:var(--blue);font-size:12px;font-weight:700}
+.timeline{border-left:1px solid #31547b;padding-left:28px}
+.timeline-item{position:relative;display:flex;gap:17px;padding:0 0 34px}
+.timeline-item:last-child{padding-bottom:0}
+.timeline-icon{position:absolute;left:-49px;top:0;width:39px;height:39px;display:grid;place-items:center;background:#17365a;border:1px solid #3b6b9d;border-radius:9px;color:#8fc4ff}
+.timeline-item small{font:9px 'DM Mono';letter-spacing:1.2px;color:var(--blue)}
+.timeline-item h3{font:600 16px/1.4 Manrope;margin:10px 0 7px;color:#e5efff}
+.timeline-item p{margin:0;color:#94a5bd;font-size:12px;line-height:1.75}
+.timeline-note{display:inline-block;margin-top:10px;padding:5px 9px;background:#142944;border-radius:20px;color:#9fc8f4;font-size:10px}
+.achievement-panel{display:flex;gap:17px;padding:24px;background:linear-gradient(110deg,#11213a,#0b1525);border:1px solid var(--line);border-radius:9px}
+.achievement-icon{flex-shrink:0;width:44px;height:44px;display:grid;place-items:center;border-radius:9px;background:#25345b;color:#b9a9ff}
+.achievement-panel h3{font:600 15px Manrope;margin:2px 0 9px}
+.achievement-panel p{font-size:12px;line-height:1.8;color:var(--muted);margin:0}
+.resume-section{padding-top:15px;padding-bottom:100px}
+.resume-card{display:flex;align-items:center;justify-content:space-between;gap:25px;padding:35px;background:radial-gradient(ellipse at 90% 20%,#17477966,transparent 48%),linear-gradient(120deg,#101f35,#0b1424);border:1px solid #29486c;border-radius:10px}
+.resume-card h2{font:750 clamp(28px,3vw,40px)/1.2 Manrope;letter-spacing:-1px;margin:15px 0}
+.resume-card h2 span{color:var(--blue)}
+.resume-card p{font-size:12px;color:var(--muted);margin:0}
+.resume-placeholder{display:inline-flex;align-items:center;gap:10px;padding:14px 17px;border:1px solid #486b91;border-radius:6px;color:#9bbce2;font-size:11px;white-space:nowrap}
+.contact-form{display:flex;flex-direction:column;gap:16px;padding:23px;background:#0c1728;border:1px solid var(--line);border-radius:9px}
+.contact-form label{display:flex;flex-direction:column;gap:8px;color:#a9bfdc;font:10px 'DM Mono';letter-spacing:.5px}
+.contact-form input,.contact-form textarea{width:100%;padding:12px 13px;border:1px solid #263d5b;border-radius:5px;background:#081221;color:#edf5ff;font:12px 'DM Sans';outline:none;resize:vertical}
+.contact-form input:focus,.contact-form textarea:focus{border-color:#579bdf;box-shadow:0 0 0 3px #2f7ac322}
+.contact-form input::placeholder,.contact-form textarea::placeholder{color:#60748f}
+.contact-form .button{width:max-content;border:0;cursor:pointer}
+.contact-form>small{font-size:9px;color:#7187a5}
+@media(max-width:800px){
+  .github-section,.education,.achievements{grid-template-columns:1fr;gap:25px;padding-top:78px;padding-bottom:78px}
+  .resume-card{align-items:flex-start;flex-direction:column;padding:26px}
+  .skill-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:480px){
+  .repo-grid{grid-template-columns:1fr}
+  .skill-cards{gap:8px}
+  .skill-card{padding:13px 11px}
+  .contact-form{padding:17px}
+  .resume-placeholder{white-space:normal}
+}
