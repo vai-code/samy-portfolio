@@ -67,6 +67,15 @@ export default function Home() {
     <main>
       <div className="ambient ambient-one" />
       <div className="ambient ambient-two" />
+      <div className="depth-scene" aria-hidden="true">
+        <div className="depth-grid" />
+        <div className="depth-cube depth-cube-one"><i/><i/><i/><i/><i/><i/></div>
+        <div className="depth-cube depth-cube-two"><i/><i/><i/><i/><i/><i/></div>
+        <div className="depth-orb depth-orb-one" />
+        <div className="depth-orb depth-orb-two" />
+        <div className="depth-ring depth-ring-one" />
+        <div className="depth-ring depth-ring-two" />
+      </div>
       <header className="site-header">
         <a href="#home" className="brand" onClick={closeMenu}><span className="brand-mark">V</span><span>VAIRAVASAMY</span></a>
         <button className="mobile-toggle" aria-label="Toggle navigation" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <Menu />}</button>
@@ -123,6 +132,17 @@ export default function Home() {
           <div className="project-visual"><div className="project-orb orb-one"/><div className="project-orb orb-two"/><div className="mock-browser"><div className="mock-bar"><i/><i/><i/><span>skanda-paniyaram.vercel.app</span></div><div className="mock-body"><div className="mock-brand">SKANDA <b>✦</b></div><div className="mock-title">Freshly made.<br/><em>Happily served.</em></div><div className="mock-chips"><span>PANIYARAM</span><span>MOMOS</span><span>JUICES</span></div><div className="mock-order">ORDER NOW <ArrowUpRight size={12}/></div></div></div><span className="visual-caption">01 — FOOD &amp; COMMERCE</span></div>
           <div className="project-info"><div className="project-meta"><span>FEATURED PROJECT</span><span>2026</span></div><h3>Skanda<br/>Paniyaram Cafe</h3><p>A QR-based digital ordering website for a cafe, featuring customer ordering, pickup flow, order tracking, and an admin dashboard to support daily shop operations.</p><div className="project-tags"><span>Next.js</span><span>Supabase</span><span>Vercel</span><span>TypeScript</span></div><a className="project-link" href="https://skanda-paniyaram.vercel.app" target="_blank" rel="noreferrer">View live project <ArrowUpRight size={17}/></a></div>
         </article>
+        <div className="live-project">
+          <div className="live-project-heading">
+            <div><span className="section-index">LIVE WEBSITE · INTERACTIVE PREVIEW</span><h3>Explore the complete project</h3><p>Use the website preview below just like a visitor. You can scroll, open the menu, and explore the ordering experience.</p></div>
+            <a className="button button-ghost" href="https://skanda-paniyaram.vercel.app" target="_blank" rel="noreferrer">Open full website <ArrowUpRight size={16}/></a>
+          </div>
+          <div className="live-project-frame">
+            <div className="live-project-bar"><span><i/><i/><i/></span><small>skanda-paniyaram.vercel.app</small><a href="https://skanda-paniyaram.vercel.app" target="_blank" rel="noreferrer">OPEN ↗</a></div>
+            <iframe src="https://skanda-paniyaram.vercel.app" title="Skanda Paniyaram Cafe live project preview" loading="lazy" allow="clipboard-read; clipboard-write; fullscreen" />
+          </div>
+          <p className="live-project-note">If the preview is blocked by the browser or website security settings, use “Open full website” to explore it directly.</p>
+        </div>
       </section>
 
       <section className="github-section section-wrap" id="github">
