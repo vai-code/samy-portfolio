@@ -128,3 +128,23 @@ main{background:radial-gradient(ellipse at 78% 13%,rgba(26,117,207,.10),transpar
   .portrait-frame{width:90%;height:410px}
   .portrait-halo{width:390px;height:390px}
 }
+
+
+/* Keep the floating label clear of the face */
+.portrait-tag{
+  right:-30px;
+  top:8px;
+}
+@media(max-width:800px){
+  .portrait-tag{
+    right:-12px;
+    top:-8px;
+  }
+}
+@media(max-width:420px){
+  .portrait-tag{
+    right:-6px;
+    top:-12px;
+    padding:10px 12px;
+  }
+}
