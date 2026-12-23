@@ -32,7 +32,7 @@ export default function Home() {
       <div className="ambient ambient-one" />
       <div className="ambient ambient-two" />
       <header className="site-header">
-        <a href="#home" className="brand" onClick={closeMenu}><span className="brand-mark">V</span><span>VAIRA<span className="brand-muted">.DEV</span></span></a>
+        <a href="#home" className="brand" onClick={closeMenu}><span className="brand-mark">V</span><span>VAIRAVASAMY</span></a>
         <button className="mobile-toggle" aria-label="Toggle navigation" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <Menu />}</button>
         <nav className={menuOpen ? "nav nav-open" : "nav"}>
           {[["Home","#home"],["About","#about"],["Skills","#skills"],["Projects","#projects"],["Contact","#contact"]].map(([label,href]) => <a key={label} href={href} onClick={closeMenu}>{label}</a>)}
@@ -99,7 +99,7 @@ export default function Home() {
       <section className="contact section-wrap" id="contact">
         <div className="section-index">04 / CONTACT</div><div className="contact-layout"><div><h2>Have an idea?<br/><span>Let&apos;s build it.</span></h2><p className="body-copy">I&apos;m always open to connecting, learning, and exploring meaningful opportunities.</p></div><div className="contact-links"><a href="mailto:vairavasamyabi123@gmail.com"><span className="contact-icon"><Mail size={18}/></span><span><small>EMAIL ME</small><strong>vairavasamyabi123@gmail.com</strong></span><ArrowUpRight size={18}/></a><a href="tel:+916383942794"><span className="contact-icon"><Phone size={18}/></span><span><small>CALL ME</small><strong>+91 63839 42794</strong></span><ArrowUpRight size={18}/></a><a href="https://github.com/vai-code" target="_blank" rel="noreferrer"><span className="contact-icon"><Github size={18}/></span><span><small>GITHUB</small><strong>github.com/vai-code</strong></span><ArrowUpRight size={18}/></a><a href="https://www.linkedin.com/in/vairavasamy-r-41933a3a9/" target="_blank" rel="noreferrer"><span className="contact-icon"><Linkedin size={18}/></span><span><small>LINKEDIN</small><strong>Connect with me</strong></span><ArrowUpRight size={18}/></a></div></div>
       </section>
-      <footer className="footer section-wrap"><a href="#home" className="brand"><span className="brand-mark">V</span><span>VAIRA<span className="brand-muted">.DEV</span></span></a><span>Designed &amp; built with curiosity.</span><span>© 2026 VAIRAVASAMY R.</span></footer>
+      <footer className="footer section-wrap"><a href="#home" className="brand"><span className="brand-mark">V</span><span>VAIRAVASAMY</span></a><span>Designed &amp; built with curiosity.</span><span>© 2026 VAIRAVASAMY R.</span></footer>
     </main>
   );
 }
