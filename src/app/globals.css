@@ -1121,3 +1121,94 @@ main::before{
 .float-icon{background:#392453;color:#d0b6ff}
 .art-base{background:linear-gradient(90deg,transparent,#8f63b455,transparent);border-top-color:#c2a4ef55}
 .base-line{background:#c2a4ef66}
+
+
+/* =========================================================
+   CYBERPUNK UNIVERSE — dynamic purple/silver 3D motion
+   Visual-only enhancement: preserve all content and layout.
+   ========================================================= */
+.depth-scene{
+  perspective:1500px;
+  opacity:.9;
+  background-image:
+    radial-gradient(1px 1px at 12% 18%,rgba(239,222,255,.75) 0,transparent 2px),
+    radial-gradient(1px 1px at 76% 26%,rgba(190,150,255,.7) 0,transparent 2px),
+    radial-gradient(1px 1px at 43% 62%,rgba(225,210,255,.55) 0,transparent 2px),
+    radial-gradient(1px 1px at 88% 78%,rgba(190,150,255,.65) 0,transparent 2px);
+  background-size:310px 280px,370px 330px,260px 300px,420px 360px;
+}
+.depth-scene::before{
+  content:"";
+  position:absolute;
+  inset:-20%;
+  pointer-events:none;
+  opacity:.34;
+  background:conic-gradient(from 35deg at 72% 38%,transparent 0deg,rgba(164,105,255,.11) 34deg,transparent 72deg,rgba(214,196,255,.07) 118deg,transparent 165deg);
+  animation:universe-nebula 18s ease-in-out infinite alternate;
+}
+.depth-scene::after{
+  content:"";
+  position:absolute;
+  inset:-30% -10%;
+  pointer-events:none;
+  opacity:.24;
+  background:linear-gradient(112deg,transparent 38%,rgba(207,178,255,.14) 49%,rgba(255,255,255,.06) 50%,transparent 62%);
+  transform:translateX(-45%);
+  animation:universe-scan 9s ease-in-out infinite;
+}
+.depth-grid{
+  opacity:.68;
+  background-size:48px 48px;
+  animation:grid-pulse 7s ease-in-out infinite alternate;
+}
+.depth-cube{animation:cube-drift 10s cubic-bezier(.45,0,.25,1) infinite}
+.depth-cube-two{animation:cube-drift-two 12s cubic-bezier(.45,0,.25,1) infinite}
+.depth-cube i{
+  border-color:rgba(213,187,255,.72);
+  box-shadow:inset 0 0 38px rgba(157,105,218,.2),0 0 34px rgba(157,105,218,.24);
+  backdrop-filter:blur(4px);
+}
+.depth-cube-two i{
+  border-color:rgba(235,225,255,.65);
+  box-shadow:inset 0 0 30px rgba(196,170,240,.18),0 0 28px rgba(196,170,240,.2);
+}
+.depth-orb-one{animation:orb-float-one 8s ease-in-out infinite}
+.depth-orb-two{animation:orb-float-two 10s ease-in-out infinite}
+.depth-orb{
+  box-shadow:inset -16px -20px 45px rgba(0,0,0,.28),0 0 75px rgba(153,91,215,.34),0 0 125px rgba(153,91,215,.13);
+}
+.depth-ring-one{animation:ring-roll 13s linear infinite}
+.depth-ring-two{animation:ring-roll-reverse 17s linear infinite}
+.depth-ring{
+  border-width:2px;
+  box-shadow:0 0 48px rgba(173,132,245,.25),inset 0 0 42px rgba(173,132,245,.16);
+}
+.depth-globe{animation:globe-drift 12s ease-in-out infinite}
+.depth-prism{animation:prism-float 11s ease-in-out infinite}
+.depth-light-streak-one{animation:streak-drift 6s ease-in-out infinite}
+.depth-light-streak-two{animation:streak-drift 8s ease-in-out infinite reverse}
+@keyframes universe-nebula{
+  0%{transform:translate3d(-3%,1%,0) rotate(-8deg) scale(.94);opacity:.2}
+  100%{transform:translate3d(3%,-2%,0) rotate(9deg) scale(1.08);opacity:.48}
+}
+@keyframes universe-scan{
+  0%,12%{transform:translateX(-55%);opacity:0}
+  42%{opacity:.34}
+  88%,100%{transform:translateX(55%);opacity:0}
+}
+@keyframes grid-pulse{from{opacity:.34}to{opacity:.72}}
+@media(max-width:800px){
+  .depth-scene{opacity:.68}
+  .depth-scene::before{opacity:.22}
+  .depth-scene::after{opacity:.12}
+  .depth-cube{animation-duration:14s}
+  .depth-cube-two{animation-duration:16s}
+  .depth-ring-one{animation-duration:18s}
+  .depth-ring-two{animation-duration:22s}
+}
+@media(prefers-reduced-motion:reduce){
+  .depth-scene::before,.depth-scene::after,.depth-grid,
+  .depth-cube,.depth-cube-two,.depth-orb-one,.depth-orb-two,
+  .depth-ring-one,.depth-ring-two,.depth-globe,.depth-prism,
+  .depth-light-streak-one,.depth-light-streak-two{animation:none!important}
+}
