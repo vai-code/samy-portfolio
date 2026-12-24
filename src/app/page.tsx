@@ -81,6 +81,11 @@ export default function Home() {
         <div className="depth-prism"><i/><i/><i/></div>
         <div className="depth-light-streak depth-light-streak-one"/>
         <div className="depth-light-streak depth-light-streak-two"/>
+        <div className="service-backdrop service-backdrop-web"><Code2 size={22}/><span>WEB DEVELOPMENT</span><small>01</small></div>
+        <div className="service-backdrop service-backdrop-ai"><Sparkles size={22}/><span>AI SOLUTIONS</span><small>02</small></div>
+        <div className="service-backdrop service-backdrop-app"><Monitor size={22}/><span>APP DEVELOPMENT</span><small>03</small></div>
+        <div className="service-backdrop service-backdrop-ux"><Layers3 size={22}/><span>UI / UX DESIGN</span><small>04</small></div>
+        <div className="service-backdrop service-backdrop-digital"><Globe size={22}/><span>DIGITAL SOLUTIONS</span><small>05</small></div>
       </div>
       <header className="site-header">
         <a href="#home" className="brand" onClick={closeMenu}><span className="brand-mark">M</span><span>MYQORA</span></a>
