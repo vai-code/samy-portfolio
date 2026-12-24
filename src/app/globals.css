@@ -663,3 +663,94 @@ main{isolation:isolate}
 @media(prefers-reduced-motion:reduce){
   .about .section-heading,.about-content,.about-pills span{transition:none}
 }
+
+
+/* Education timeline — premium graduation highlight */
+.education{
+  position:relative;
+  isolation:isolate;
+}
+.education::before{
+  content:"";
+  position:absolute;
+  width:360px;
+  height:360px;
+  left:10%;
+  top:5%;
+  border-radius:50%;
+  background:radial-gradient(circle,#3489df18 0%,#3489df00 70%);
+  filter:blur(10px);
+  pointer-events:none;
+  z-index:-1;
+}
+.education .section-heading{
+  position:relative;
+  align-self:start;
+}
+.education .timeline{
+  position:relative;
+  padding:8px 0 8px 10px;
+}
+.education .timeline-item{
+  position:relative;
+  padding:24px 25px 24px 28px;
+  margin-bottom:18px;
+  border:1px solid #6ca9ed2b;
+  border-radius:13px;
+  background:linear-gradient(145deg,#14243bd9,#0b1525ed);
+  box-shadow:inset 0 1px #ffffff0a,0 18px 45px #0003;
+  transition:transform .35s ease,border-color .35s ease,box-shadow .35s ease;
+}
+.education .timeline-item:hover{
+  transform:translateY(-5px) translateX(3px);
+  border-color:#70b7ff80;
+  box-shadow:inset 0 1px #ffffff12,0 24px 55px #0005,0 0 28px #368de51a;
+}
+.education .timeline-icon{
+  box-shadow:0 0 22px #398ce52c;
+}
+.education .timeline-item h3{
+  color:#e7f1ff;
+  line-height:1.5;
+}
+.education .timeline-item p{
+  color:#9fb2cc;
+  line-height:1.8;
+}
+.education .timeline-item small{
+  color:#76b6ff;
+  letter-spacing:1.6px;
+}
+.education-milestones{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:13px;
+}
+.education-milestones .timeline-note{
+  display:inline-flex;
+  align-items:center;
+  width:max-content;
+  margin:0;
+}
+.graduation-badge{
+  display:inline-flex;
+  align-items:center;
+  padding:7px 10px;
+  border:1px solid #65b5ff66;
+  border-radius:30px;
+  background:linear-gradient(110deg,#1b4772a8,#17304da8);
+  color:#a9d7ff;
+  font:10px 'DM Mono',monospace;
+  letter-spacing:1.1px;
+  box-shadow:0 0 18px #3285d51a;
+}
+@media(max-width:800px){
+  .education .timeline{padding-left:0}
+  .education .timeline-item{padding:21px 18px}
+  .education .timeline-item:hover{transform:translateY(-2px)}
+}
+@media(prefers-reduced-motion:reduce){
+  .education .timeline-item{transition:none}
+}
