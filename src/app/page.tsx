@@ -86,7 +86,7 @@ export default function Home() {
         <a href="#home" className="brand" onClick={closeMenu}><span className="brand-mark">M</span><span>MYQORA</span></a>
         <button className="mobile-toggle" aria-label="Toggle navigation" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <Menu />}</button>
         <nav className={menuOpen ? "nav nav-open" : "nav"}>
-          {[["Home","#home"],["About","#about"],["Skills","#skills"],["Projects","#projects"],["GitHub","#github"],["Education","#education"],["Contact","#contact"]].map(([label,href]) => <a key={label} href={href} onClick={closeMenu}>{label}</a>)}
+          {[["Home","#home"],["About","#about"],["Services","#services"],["Skills","#skills"],["Projects","#projects"],["GitHub","#github"],["Education","#education"],["Contact","#contact"]].map(([label,href]) => <a key={label} href={href} onClick={closeMenu}>{label}</a>)}
           <a className="nav-cta" href="#contact" onClick={closeMenu}>Let&apos;s talk <ArrowUpRight size={15}/></a>
         </nav>
       </header>
@@ -123,8 +123,23 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="services section-wrap" id="services">
+        <div className="section-heading">
+          <span className="section-index">02 / WHAT WE DO</span>
+          <h2>Digital ideas.<br/><span>Real-world solutions.</span></h2>
+          <p className="body-copy">MYQORA brings thoughtful design and modern technology together to help turn ideas into useful digital experiences.</p>
+        </div>
+        <div className="services-grid">
+          <article className="service-card"><span className="service-icon"><Code2 size={22}/></span><span className="service-number">01</span><h3>Web Development</h3><p>Responsive, modern websites designed to introduce your brand, showcase your work, and connect with customers.</p><span className="service-tag">WEB EXPERIENCES</span></article>
+          <article className="service-card"><span className="service-icon"><Sparkles size={22}/></span><span className="service-number">02</span><h3>AI Solutions</h3><p>Practical AI-powered experiences that help simplify tasks, support customers, and explore new possibilities.</p><span className="service-tag">SMARTER WORKFLOWS</span></article>
+          <article className="service-card"><span className="service-icon"><Monitor size={22}/></span><span className="service-number">03</span><h3>App Development</h3><p>Useful application concepts and digital tools shaped around clear goals and simple user journeys.</p><span className="service-tag">DIGITAL PRODUCTS</span></article>
+          <article className="service-card"><span className="service-icon"><Layers3 size={22}/></span><span className="service-number">04</span><h3>UI/UX Design</h3><p>Clean interfaces and considered user experiences that make digital products easier and more enjoyable to use.</p><span className="service-tag">DESIGN & EXPERIENCE</span></article>
+          <article className="service-card"><span className="service-icon"><Globe size={22}/></span><span className="service-number">05</span><h3>Digital Solutions</h3><p>Connected website and software ideas that help businesses present themselves and serve people online.</p><span className="service-tag">IDEAS INTO ACTION</span></article>
+        </div>
+      </section>
+
       <section className="skills section-wrap" id="skills">
-        <div className="section-heading"><span className="section-index">02 / TECHNICAL SKILLS</span><h2>Tools I use to<br/><span>bring ideas to life.</span></h2><p className="body-copy">A growing toolkit built through coursework, practice, and personal projects.</p></div>
+        <div className="section-heading"><span className="section-index">03 / TECHNICAL SKILLS</span><h2>Tools I use to<br/><span>bring ideas to life.</span></h2><p className="body-copy">A growing toolkit built through coursework, practice, and personal projects.</p></div>
         <div className="skills-panel">
           <div className="skills-top"><span>TECHNOLOGIES &amp; TOOLS</span><span className="skills-count">06 SKILLS</span></div>
           <div className="skill-cards">{skills.map((skill,index)=>{const Icon=skill.icon;return <div className="skill-card" key={skill.name}><div className="skill-card-top"><span className="skill-icon"><Icon size={19}/></span><span className="skill-number">0{index+1}</span></div><strong>{skill.name}</strong><small>{skill.group}</small><div className="skill-meter"><i style={{width:skill.level==="Learning"?"38%":skill.level==="Using"?"58%":"68%"}}/></div><em>{skill.level}</em></div>})}</div>
@@ -133,7 +148,7 @@ export default function Home() {
       </section>
 
       <section className="projects section-wrap" id="projects">
-        <div className="section-heading"><span className="section-index">03 / PROJECTS</span><h2>Built with curiosity.<br/><span>Made to be useful.</span></h2></div>
+        <div className="section-heading"><span className="section-index">04 / PROJECTS</span><h2>Built with curiosity.<br/><span>Made to be useful.</span></h2></div>
         <div className="live-project">
           <div className="live-project-heading">
             <div>
@@ -151,7 +166,7 @@ export default function Home() {
       </section>
 
       <section className="github-section section-wrap" id="github">
-        <div className="section-heading"><span className="section-index">04 / GITHUB</span><h2>Code, commits<br/><span>&amp; continuous learning.</span></h2><p className="body-copy">Recent public repositories from my GitHub profile.</p></div>
+        <div className="section-heading"><span className="section-index">05 / GITHUB</span><h2>Code, commits<br/><span>&amp; continuous learning.</span></h2><p className="body-copy">Recent public repositories from my GitHub profile.</p></div>
         <div className="github-content">
           <a className="github-profile-card" href="https://github.com/vai-code" target="_blank" rel="noreferrer"><span className="github-avatar">V</span><span><strong>vai-code</strong><small>View GitHub profile</small></span><ArrowUpRight size={19}/></a>
           {githubLoading && <p className="github-state">Loading public repositories…</p>}
@@ -163,7 +178,7 @@ export default function Home() {
       </section>
 
       <section className="education section-wrap" id="education">
-        <div className="section-heading"><span className="section-index">05 / EDUCATION & EXPERIENCE</span><h2>Learning today.<br/><span>Building for tomorrow.</span></h2></div>
+        <div className="section-heading"><span className="section-index">06 / EDUCATION & EXPERIENCE</span><h2>Learning today.<br/><span>Building for tomorrow.</span></h2></div>
         <div className="timeline">
           <article className="timeline-item"><span className="timeline-icon"><GraduationCap size={20}/></span><div><small>EDUCATION · CURRENT</small><h3>B.Tech — Artificial Intelligence &amp; Data Science</h3><p>Jeppiaar Institute of Technology</p><div className="education-milestones"><span className="timeline-note">3rd Year</span><span className="graduation-badge">GRADUATING 2028</span></div></div></article>
           <article className="timeline-item"><span className="timeline-icon"><Briefcase size={20}/></span><div><small>PROJECT EXPERIENCE</small><h3>Independent Project Builder</h3><p>Learning through the design and development of personal web projects, including the Skanda Paniyaram Cafe ordering platform.</p></div></article>
@@ -171,16 +186,16 @@ export default function Home() {
       </section>
 
       <section className="achievements section-wrap" id="achievements">
-        <div className="section-heading"><span className="section-index">06 / CERTIFICATIONS & ACHIEVEMENTS</span><h2>Progress worth<br/><span>documenting.</span></h2></div>
+        <div className="section-heading"><span className="section-index">07 / CERTIFICATIONS & ACHIEVEMENTS</span><h2>Progress worth<br/><span>documenting.</span></h2></div>
         <div className="achievement-panel"><span className="achievement-icon"><Award size={24}/></span><div><h3>Certifications &amp; achievements</h3><p>Verified certificates and achievements will be added here as they are shared. I keep this section accurate rather than listing unverified credentials.</p></div></div>
       </section>
 
       <section className="resume-section section-wrap" id="resume">
-        <div className="resume-card"><div><span className="section-index">07 / RESUME</span><h2>Want the details?<br/><span>Let&apos;s share my resume.</span></h2><p>A downloadable resume PDF can be added here once the latest file is ready.</p></div><span className="resume-placeholder"><Download size={20}/> Resume PDF coming soon</span></div>
+        <div className="resume-card"><div><span className="section-index">08 / RESUME</span><h2>Want the details?<br/><span>Let&apos;s share my resume.</span></h2><p>A downloadable resume PDF can be added here once the latest file is ready.</p></div><span className="resume-placeholder"><Download size={20}/> Resume PDF coming soon</span></div>
       </section>
 
       <section className="contact section-wrap" id="contact">
-        <div className="section-index">08 / CONTACT</div>
+        <div className="section-index">09 / CONTACT</div>
         <div className="contact-layout">
           <div><h2>Have an idea?<br/><span>Let&apos;s build it.</span></h2><p className="body-copy">I&apos;m open to connecting, learning, and exploring meaningful opportunities. Send me a message.</p>
             <div className="contact-links">
