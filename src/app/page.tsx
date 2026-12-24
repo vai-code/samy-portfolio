@@ -75,6 +75,10 @@ export default function Home() {
         <div className="depth-orb depth-orb-two" />
         <div className="depth-ring depth-ring-one" />
         <div className="depth-ring depth-ring-two" />
+        <div className="depth-globe"><i/><i/><i/><i/></div>
+        <div className="depth-prism"><i/><i/><i/></div>
+        <div className="depth-light-streak depth-light-streak-one"/>
+        <div className="depth-light-streak depth-light-streak-two"/>
       </div>
       <header className="site-header">
         <a href="#home" className="brand" onClick={closeMenu}><span className="brand-mark">V</span><span>VAIRAVASAMY</span></a>
