@@ -472,3 +472,87 @@ main{isolation:isolate}
   .depth-scene:after{opacity:.13;background-size:58px 58px}
 }
 @media(prefers-reduced-motion:reduce){.depth-scene:before{animation:none!important}}
+
+
+/* Premium 3D technical skills cards */
+.skills-panel{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  background:
+    radial-gradient(ellipse at 12% 0%,rgba(49,135,222,.16),transparent 42%),
+    linear-gradient(145deg,rgba(16,31,53,.97),rgba(7,16,30,.98));
+  box-shadow:0 26px 70px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.045);
+}
+.skills-panel:before{
+  content:"";
+  position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(115deg,transparent 20%,rgba(117,190,255,.055) 48%,transparent 72%);
+  background-size:220% 100%;
+  animation:skills-sheen 12s ease-in-out infinite;
+}
+.skill-cards{perspective:1100px;gap:15px}
+.skill-card{
+  position:relative;overflow:hidden;
+  min-height:174px;padding:19px 17px;
+  border-color:rgba(111,169,229,.2);
+  border-radius:11px;
+  background:linear-gradient(145deg,rgba(16,37,63,.96),rgba(8,19,34,.98));
+  box-shadow:0 12px 24px rgba(0,0,0,.17),inset 0 1px rgba(255,255,255,.035);
+  transform:translateZ(0);
+  transition:transform .45s cubic-bezier(.2,.8,.2,1),border-color .45s,box-shadow .45s,background .45s;
+}
+.skill-card:before{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:0;
+  background:radial-gradient(circle at 15% 0%,rgba(100,183,255,.2),transparent 58%);
+  transition:opacity .4s;
+}
+.skill-card:after{
+  content:"";position:absolute;top:-55%;right:-35%;width:100px;height:210%;
+  transform:rotate(28deg);pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgba(160,211,255,.07),transparent);
+  transition:transform .65s ease;
+}
+.skill-card:hover{
+  transform:translateY(-9px) rotateX(4deg) rotateY(-4deg) translateZ(12px);
+  border-color:rgba(119,190,255,.56);
+  box-shadow:0 24px 42px rgba(0,0,0,.34),0 0 28px rgba(52,139,222,.13),inset 0 1px rgba(255,255,255,.08);
+  background:linear-gradient(145deg,rgba(20,47,78,.98),rgba(8,20,37,.99));
+}
+.skill-card:hover:before{opacity:1}
+.skill-card:hover:after{transform:translateX(-230px) rotate(28deg)}
+.skill-icon{
+  width:42px;height:42px;border:1px solid rgba(125,190,255,.22);
+  border-radius:11px;
+  background:linear-gradient(145deg,#1c4774,#102b4a);
+  color:#a9d8ff;
+  box-shadow:0 7px 18px rgba(28,113,194,.2),inset 0 1px rgba(255,255,255,.12);
+  transition:transform .45s,box-shadow .45s;
+}
+.skill-card:hover .skill-icon{transform:translateY(-3px) rotate(-7deg) scale(1.06);box-shadow:0 10px 24px rgba(48,144,226,.3),0 0 18px rgba(86,171,245,.16)}
+.skill-card strong{position:relative;z-index:1;font-size:14px;letter-spacing:.1px}
+.skill-card small{position:relative;z-index:1}
+.skill-meter{height:5px;background:rgba(113,145,184,.17);box-shadow:inset 0 1px 3px rgba(0,0,0,.35)}
+.skill-meter i{box-shadow:0 0 12px rgba(86,174,255,.45);transform-origin:left;animation:skill-fill-in 1.2s cubic-bezier(.2,.8,.2,1) both}
+.skill-card em{letter-spacing:.35px}
+.skills-top>span:first-child{letter-spacing:1.4px;color:#b3c9e5}
+.skills-count{padding:5px 9px;border:1px solid rgba(115,174,232,.18);border-radius:20px;background:rgba(63,127,190,.08);color:#8ebbe8}
+.skills-note{position:relative;z-index:1}
+@keyframes skills-sheen{0%,100%{background-position:120% 0}50%{background-position:-30% 0}}
+@keyframes skill-fill-in{from{transform:scaleX(.12);opacity:.35}to{transform:scaleX(1);opacity:1}}
+@media(max-width:800px){
+  .skills-panel{padding:21px}
+  .skill-cards{gap:10px}
+  .skill-card{min-height:164px;padding:15px 12px}
+  .skill-card:hover{transform:translateY(-4px)}
+}
+@media(max-width:480px){
+  .skills-panel{padding:16px}
+  .skill-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .skill-card{min-height:158px;padding:14px 11px}
+  .skill-icon{width:38px;height:38px}
+}
+@media(prefers-reduced-motion:reduce){
+  .skills-panel:before,.skill-meter i{animation:none!important}
+  .skill-card,.skill-icon{transition:none!important}
+}
