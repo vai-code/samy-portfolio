@@ -137,15 +137,15 @@ export default function Home() {
             <div>
               <span className="section-index">LIVE WEBSITE · REAL PREVIEW</span>
               <h3>Skanda Paniyaram Cafe</h3>
-              <p>This preview loads the actual live cafe website, with its real menu, design, and ordering pages.</p>
+              <p>This automatic walkthrough uses the cafe’s live available menu items and demonstrates the cart, checkout, and UPI payment screen without placing a real order.</p>
             </div>
-            <a className="button button-ghost" href="https://skanda-paniyaram.vercel.app" target="_blank" rel="noreferrer">Open full website <ArrowUpRight size={16}/></a>
+            <a className="button button-ghost" href="https://skanda-paniyaram.vercel.app/demo" target="_blank" rel="noreferrer">Open demo <ArrowUpRight size={16}/></a>
           </div>
           <div className="live-project-frame">
-            <div className="live-project-bar"><span><i/><i/><i/></span><small>skanda-paniyaram.vercel.app</small><a href="https://skanda-paniyaram.vercel.app" target="_blank" rel="noreferrer">OPEN ↗</a></div>
-            <iframe src="https://skanda-paniyaram.vercel.app" title="Skanda Paniyaram Cafe actual live website preview" loading="lazy" allow="clipboard-read; clipboard-write; fullscreen" />
+            <div className="live-project-bar"><span><i/><i/><i/></span><small>skanda-paniyaram.vercel.app/demo</small><a href="https://skanda-paniyaram.vercel.app/demo" target="_blank" rel="noreferrer">OPEN ↗</a></div>
+            <iframe src="https://skanda-paniyaram.vercel.app/demo" title="Skanda Paniyaram Cafe automatic live-menu demo" loading="lazy" allow="clipboard-read; clipboard-write; fullscreen" />
           </div>
-          <p className="live-project-note">Actual live website preview. For the complete ordering and payment flow, open the website directly. Browser security prevents this portfolio from automatically controlling another website inside the preview.</p>
+          <p className="live-project-note">Automatic walkthrough of live cafe menu data: menu → cart → checkout → UPI screen. This is a safe demo only; it does not create an order or process a payment. Open the real website to place an order.</p>
         </div>
       </section>
 
