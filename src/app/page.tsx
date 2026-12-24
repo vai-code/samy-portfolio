@@ -68,6 +68,8 @@ export default function Home() {
       <div className="ambient ambient-one" />
       <div className="ambient ambient-two" />
       <div className="depth-scene" aria-hidden="true">
+        <div className="cyber-city" />
+        <div className="cyber-scanlines" />
         <div className="depth-grid" />
         <div className="depth-cube depth-cube-one"><i/><i/><i/><i/><i/><i/></div>
         <div className="depth-cube depth-cube-two"><i/><i/><i/><i/><i/><i/></div>
