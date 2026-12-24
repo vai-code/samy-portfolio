@@ -2070,3 +2070,48 @@ main{
   .service-backdrop-digital{right:-70px;top:9%}
 }
 @media(prefers-reduced-motion:reduce){.depth-scene .service-backdrop{animation:none!important}}
+
+
+/* MYQORA service backdrop — stronger visibility and contrast */
+.depth-scene .service-backdrop{
+  min-width:230px;
+  padding:19px 21px;
+  border:1.5px solid rgba(108,99,255,.62);
+  border-radius:17px;
+  background:linear-gradient(135deg,rgba(31,39,72,.91),rgba(12,28,43,.86));
+  box-shadow:0 18px 55px rgba(0,0,0,.34),inset 0 1px rgba(248,250,252,.16),0 0 28px rgba(108,99,255,.24),0 0 24px rgba(46,196,182,.13);
+  backdrop-filter:blur(10px);
+  opacity:.92;
+}
+.depth-scene .service-backdrop svg{
+  width:25px;height:25px;color:#55f0dc;
+  filter:drop-shadow(0 0 12px rgba(46,196,182,.72));
+}
+.depth-scene .service-backdrop span{
+  color:#F8FAFC;font-size:10px;letter-spacing:1.3px;
+  text-shadow:0 0 12px rgba(248,250,252,.24);
+}
+.depth-scene .service-backdrop small{color:#aaa4ff;font-size:10px}
+.service-backdrop-web{left:2%;top:20%}
+.service-backdrop-ai{right:2%;top:42%}
+.service-backdrop-app{left:3%;top:68%}
+.service-backdrop-ux{right:4%;top:83%}
+.service-backdrop-digital{right:12%;top:7%}
+@media(max-width:900px){
+  .depth-scene .service-backdrop{opacity:.82;min-width:unset;padding:13px 14px}
+  .service-backdrop-web{left:12px;top:19%}
+  .service-backdrop-ai{right:12px;top:39%}
+  .service-backdrop-app{left:12px;top:65%}
+  .service-backdrop-ux{right:12px;top:82%}
+  .service-backdrop-digital{right:12px;top:8%}
+}
+@media(max-width:600px){
+  .depth-scene .service-backdrop{opacity:.78;padding:10px 11px;background:rgba(18,24,38,.92);border-color:rgba(108,99,255,.68);box-shadow:0 10px 28px rgba(0,0,0,.32),0 0 18px rgba(108,99,255,.2)}
+  .depth-scene .service-backdrop svg{width:18px;height:18px}
+  .depth-scene .service-backdrop span{font-size:7px;letter-spacing:.55px}
+  .service-backdrop-web{left:8px;top:24%}
+  .service-backdrop-ai{right:8px;top:44%}
+  .service-backdrop-app{left:8px;top:68%}
+  .service-backdrop-ux{right:8px;top:84%}
+  .service-backdrop-digital{right:8px;top:9%}
+}
