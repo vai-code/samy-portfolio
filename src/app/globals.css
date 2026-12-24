@@ -1866,3 +1866,60 @@ main{
 @media(prefers-reduced-motion:reduce){
   .service-card{transition:none}
 }
+
+
+/* MYQORA about section */
+.about-myqora{
+  display:grid;
+  grid-template-columns:.85fr 1.15fr;
+  gap:70px;
+  padding-top:clamp(76px,9vw,120px);
+  padding-bottom:clamp(76px,9vw,120px);
+  border-top:1px solid rgba(108,99,255,.22);
+}
+.myqora-about-content{padding-top:22px}
+.myqora-about-lead{
+  margin:0 0 14px;
+  max-width:650px;
+  color:#F8FAFC;
+  font:650 22px/1.55 Manrope,sans-serif;
+}
+.myqora-pillars{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:13px;
+  margin-top:28px;
+}
+.myqora-pillars article{
+  min-height:190px;
+  padding:20px;
+  border:1px solid rgba(108,99,255,.28);
+  border-radius:16px;
+  background:linear-gradient(145deg,rgba(29,40,61,.96),rgba(18,24,38,.98));
+  box-shadow:0 16px 42px rgba(0,0,0,.2),inset 0 1px rgba(248,250,252,.04);
+}
+.myqora-pillars article>span{
+  color:#2EC4B6;
+  font:700 9px 'DM Mono',monospace;
+  letter-spacing:1.4px;
+}
+.myqora-pillars h3{
+  margin:17px 0 9px;
+  color:#F8FAFC;
+  font:700 16px/1.4 Manrope,sans-serif;
+}
+.myqora-pillars p{
+  margin:0;
+  color:#AAB6C8;
+  font-size:12px;
+  line-height:1.75;
+}
+@media(max-width:900px){
+  .about-myqora{grid-template-columns:1fr;gap:20px}
+  .myqora-about-content{padding-top:4px}
+}
+@media(max-width:600px){
+  .myqora-pillars{grid-template-columns:1fr}
+  .myqora-pillars article{min-height:unset}
+  .myqora-about-lead{font-size:19px}
+}
