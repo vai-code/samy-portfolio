@@ -164,20 +164,33 @@ export default function Home() {
       </section>
 
       <section className="projects section-wrap" id="projects">
-        <div className="section-heading"><span className="section-index">04 / PROJECTS</span><h2>Built with curiosity.<br/><span>Made to be useful.</span></h2></div>
-        <div className="live-project">
-          <div className="live-project-heading">
-            <div>
-              <span className="section-index">FEATURED PROJECT · WEBSITE PREVIEW</span>
+        <div className="section-heading">
+          <span className="section-index">04 / SELECTED WORK</span>
+          <h2>Ideas turned into<br/><span>digital experiences.</span></h2>
+          <p className="body-copy">A growing showcase of practical projects, experiments, and digital products built with curiosity and purpose.</p>
+        </div>
+        <div className="myqora-work-grid">
+          <article className="myqora-work-card myqora-work-featured">
+            <div className="myqora-work-top"><span>01 / FEATURED PROJECT</span><span className="work-status"><i/> LIVE WEBSITE</span></div>
+            <div className="myqora-work-copy">
+              <span className="myqora-work-category">FOOD · DIGITAL ORDERING</span>
               <h3>Skanda Paniyaram Cafe</h3>
-              <p>A modern digital ordering experience for the cafe, with a browsable menu, cart, checkout, and a smooth customer journey.</p>
+              <p>A digital ordering experience with an interactive menu, cart, checkout, and customer order flow.</p>
+              <div className="myqora-work-tags"><span>Next.js</span><span>Supabase</span><span>Vercel</span></div>
+              <a className="button button-primary" href="https://skanda-paniyaram.vercel.app" target="_blank" rel="noreferrer">Explore project <ArrowUpRight size={16}/></a>
             </div>
-            <a className="button button-ghost" href="https://skanda-paniyaram.vercel.app" target="_blank" rel="noreferrer">Visit Website <ArrowUpRight size={16}/></a>
-          </div>
-          <div className="live-project-frame">
-            <div className="live-project-bar"><span><i/><i/><i/></span><small>skanda-paniyaram.vercel.app</small><a href="https://skanda-paniyaram.vercel.app" target="_blank" rel="noreferrer">OPEN ↗</a></div>
-            <iframe src="https://skanda-paniyaram.vercel.app/demo" title="Skanda Paniyaram Cafe website preview" loading="lazy" allow="clipboard-read; clipboard-write; fullscreen" />
-          </div>
+            <div className="myqora-work-preview">
+              <div className="live-project-bar"><span><i/><i/><i/></span><small>skanda-paniyaram.vercel.app</small><a href="https://skanda-paniyaram.vercel.app" target="_blank" rel="noreferrer">OPEN ↗</a></div>
+              <iframe src="https://skanda-paniyaram.vercel.app/demo" title="Skanda Paniyaram Cafe website preview" loading="lazy" allow="clipboard-read; clipboard-write; fullscreen" />
+            </div>
+          </article>
+          <article className="myqora-next-work">
+            <span className="myqora-next-icon"><Sparkles size={24}/></span>
+            <span className="myqora-work-category">02 / WHAT'S NEXT</span>
+            <h3>More ideas are taking shape.</h3>
+            <p>New digital experiences and product concepts are in progress. This showcase will grow as each project is ready to share.</p>
+            <span className="work-status"><i/> MORE PROJECTS COMING</span>
+          </article>
         </div>
       </section>
 
