@@ -86,7 +86,7 @@ export default function Home() {
         <a href="#home" className="brand" onClick={closeMenu}><span className="brand-mark">M</span><span>MYQORA</span></a>
         <button className="mobile-toggle" aria-label="Toggle navigation" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <Menu />}</button>
         <nav className={menuOpen ? "nav nav-open" : "nav"}>
-          {[["Home","#home"],["About Me","#about"],["About MYQORA","#about-myqora"],["Services","#services"],["Skills","#skills"],["Projects","#projects"],["GitHub","#github"],["Education","#education"],["Contact","#contact"]].map(([label,href]) => <a key={label} href={href} onClick={closeMenu}>{label}</a>)}
+          {[["Home","#home"],["About Me","#about"],["About MYQORA","#about-myqora"],["Services","#services"],["Our Process","#process"],["Skills","#skills"],["Projects","#projects"],["GitHub","#github"],["Education","#education"],["Contact","#contact"]].map(([label,href]) => <a key={label} href={href} onClick={closeMenu}>{label}</a>)}
           <a className="nav-cta" href="#contact" onClick={closeMenu}>Let&apos;s talk <ArrowUpRight size={15}/></a>
         </nav>
       </header>
@@ -151,6 +151,28 @@ export default function Home() {
           <article className="service-card"><span className="service-icon"><Monitor size={22}/></span><span className="service-number">03</span><h3>App Development</h3><p>Useful application concepts and digital tools shaped around clear goals and simple user journeys.</p><span className="service-tag">DIGITAL PRODUCTS</span></article>
           <article className="service-card"><span className="service-icon"><Layers3 size={22}/></span><span className="service-number">04</span><h3>UI/UX Design</h3><p>Clean interfaces and considered user experiences that make digital products easier and more enjoyable to use.</p><span className="service-tag">DESIGN & EXPERIENCE</span></article>
           <article className="service-card"><span className="service-icon"><Globe size={22}/></span><span className="service-number">05</span><h3>Digital Solutions</h3><p>Connected website and software ideas that help businesses present themselves and serve people online.</p><span className="service-tag">IDEAS INTO ACTION</span></article>
+        </div>
+      </section>
+
+      <section className="process section-wrap" id="process">
+        <div className="process-visual" aria-hidden="true">
+          <div className="process-orbit process-orbit-one" />
+          <div className="process-orbit process-orbit-two" />
+          <div className="process-float process-float-web"><Code2 size={25}/><span>WEB</span></div>
+          <div className="process-float process-float-ai"><Sparkles size={25}/><span>AI</span></div>
+          <div className="process-float process-float-design"><Layers3 size={25}/><span>DESIGN</span></div>
+          <div className="process-core"><Monitor size={34}/><span>MYQORA</span></div>
+        </div>
+        <div className="section-heading">
+          <span className="section-index">OUR PROCESS</span>
+          <h2>From first idea<br/><span>to launch day.</span></h2>
+          <p className="body-copy">A clear, collaborative journey that keeps every project focused on its goals.</p>
+        </div>
+        <div className="process-steps">
+          <article className="process-step"><span className="process-step-number">01</span><span className="process-step-icon"><Mail size={20}/></span><h3>Discover</h3><p>We understand your idea, audience, and the problem you want to solve.</p><span className="process-step-line"/></article>
+          <article className="process-step"><span className="process-step-number">02</span><span className="process-step-icon"><Layers3 size={20}/></span><h3>Plan</h3><p>We shape the requirements and map out a practical direction for the project.</p><span className="process-step-line"/></article>
+          <article className="process-step"><span className="process-step-number">03</span><span className="process-step-icon"><Code2 size={20}/></span><h3>Design &amp; Develop</h3><p>We build the experience with thoughtful design and suitable technology.</p><span className="process-step-line"/></article>
+          <article className="process-step"><span className="process-step-number">04</span><span className="process-step-icon"><ArrowUpRight size={20}/></span><h3>Launch</h3><p>We prepare the finished experience to go live and make improvements as needed.</p><span className="process-step-line"/></article>
         </div>
       </section>
 
