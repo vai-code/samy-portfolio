@@ -133,7 +133,22 @@ export default function Home() {
       <section className="projects section-wrap" id="projects">
         <div className="section-heading"><span className="section-index">03 / PROJECTS</span><h2>Built with curiosity.<br/><span>Made to be useful.</span></h2></div>
         <article className="project-card">
-          <div className="project-visual"><div className="project-orb orb-one"/><div className="project-orb orb-two"/><div className="mock-browser"><div className="mock-bar"><i/><i/><i/><span>skanda-paniyaram.vercel.app</span></div><div className="mock-body"><div className="mock-brand">SKANDA <b>✦</b></div><div className="mock-title">Freshly made.<br/><em>Happily served.</em></div><div className="mock-chips"><span>PANIYARAM</span><span>MOMOS</span><span>JUICES</span></div><div className="mock-order">ORDER NOW <ArrowUpRight size={12}/></div></div></div><span className="visual-caption">01 — FOOD &amp; COMMERCE</span></div>
+          <div className="project-visual project-visual-3d">
+            <div className="project-orb orb-one"/><div className="project-orb orb-two"/>
+            <div className="showcase-glow"/>
+            <div className="showcase-device">
+              <div className="showcase-topbar"><span className="showcase-dots"><i/><i/><i/></span><span>skanda-paniyaram.vercel.app</span><b>↗</b></div>
+              <div className="showcase-screen">
+                <div className="showcase-nav"><strong>SKANDA <em>✦</em></strong><span>MENU&nbsp;&nbsp; ABOUT&nbsp;&nbsp; CONTACT</span><b>☰</b></div>
+                <div className="showcase-hero"><small>MADE FRESH, SERVED WITH LOVE</small><h4>Freshly made.<br/><i>Happily served.</i></h4><p>Discover your favourites</p><span>EXPLORE MENU&nbsp; ↗</span></div>
+                <div className="showcase-menu"><div><i>✦</i><b>Mini Paniyaram</b><small>Fresh &amp; crispy</small></div><div><i>◈</i><b>Chocolate Momos</b><small>Sweet moments</small></div><div><i>◉</i><b>Fresh Juices</b><small>Cool &amp; refreshing</small></div></div>
+              </div>
+            </div>
+            <div className="showcase-float showcase-cart"><span>YOUR CART</span><strong>2 items <b>₹120</b></strong><small>✓ Ready for checkout</small></div>
+            <div className="showcase-float showcase-status"><i/> LIVE ORDER FLOW<strong>Order tracking</strong><small>Confirmed → Preparing</small></div>
+            <div className="showcase-orbit orbit-a"/><div className="showcase-orbit orbit-b"/>
+            <span className="visual-caption">01 — FOOD &amp; COMMERCE</span>
+          </div>
           <div className="project-info"><div className="project-meta"><span>FEATURED PROJECT</span><span>2026</span></div><h3>Skanda<br/>Paniyaram Cafe</h3><p>A QR-based digital ordering website for a cafe, featuring customer ordering, pickup flow, order tracking, and an admin dashboard to support daily shop operations.</p><div className="project-tags"><span>Next.js</span><span>Supabase</span><span>Vercel</span><span>TypeScript</span></div><a className="project-link" href="https://skanda-paniyaram.vercel.app" target="_blank" rel="noreferrer">View live project <ArrowUpRight size={17}/></a></div>
         </article>
         <div className="live-project">
