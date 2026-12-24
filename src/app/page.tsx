@@ -163,7 +163,7 @@ export default function Home() {
       <section className="education section-wrap" id="education">
         <div className="section-heading"><span className="section-index">05 / EDUCATION & EXPERIENCE</span><h2>Learning today.<br/><span>Building for tomorrow.</span></h2></div>
         <div className="timeline">
-          <article className="timeline-item"><span className="timeline-icon"><GraduationCap size={20}/></span><div><small>EDUCATION · CURRENT</small><h3>B.Tech — Artificial Intelligence &amp; Data Science</h3><p>Jeppiaar Institute of Technology</p><span className="timeline-note">3rd Year</span></div></article>
+          <article className="timeline-item"><span className="timeline-icon"><GraduationCap size={20}/></span><div><small>EDUCATION · CURRENT</small><h3>B.Tech — Artificial Intelligence &amp; Data Science</h3><p>Jeppiaar Institute of Technology</p><div className="education-milestones"><span className="timeline-note">3rd Year</span><span className="graduation-badge">GRADUATING 2028</span></div></div></article>
           <article className="timeline-item"><span className="timeline-icon"><Briefcase size={20}/></span><div><small>PROJECT EXPERIENCE</small><h3>Independent Project Builder</h3><p>Learning through the design and development of personal web projects, including the Skanda Paniyaram Cafe ordering platform.</p></div></article>
         </div>
       </section>
