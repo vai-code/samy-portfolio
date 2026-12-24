@@ -135,17 +135,16 @@ export default function Home() {
         <div className="live-project">
           <div className="live-project-heading">
             <div>
-              <span className="section-index">LIVE WEBSITE · REAL PREVIEW</span>
+              <span className="section-index">FEATURED PROJECT · WEBSITE PREVIEW</span>
               <h3>Skanda Paniyaram Cafe</h3>
-              <p>This automatic walkthrough uses the cafe’s live available menu items and demonstrates the cart, checkout, and UPI payment screen without placing a real order.</p>
+              <p>A modern digital ordering experience for the cafe, with a browsable menu, cart, checkout, and a smooth customer journey.</p>
             </div>
-            <a className="button button-ghost" href="https://skanda-paniyaram.vercel.app/demo" target="_blank" rel="noreferrer">Open demo <ArrowUpRight size={16}/></a>
+            <a className="button button-ghost" href="https://skanda-paniyaram.vercel.app" target="_blank" rel="noreferrer">Visit Website <ArrowUpRight size={16}/></a>
           </div>
           <div className="live-project-frame">
-            <div className="live-project-bar"><span><i/><i/><i/></span><small>skanda-paniyaram.vercel.app/demo</small><a href="https://skanda-paniyaram.vercel.app/demo" target="_blank" rel="noreferrer">OPEN ↗</a></div>
-            <iframe src="https://skanda-paniyaram.vercel.app/demo" title="Skanda Paniyaram Cafe automatic live-menu demo" loading="lazy" allow="clipboard-read; clipboard-write; fullscreen" />
+            <div className="live-project-bar"><span><i/><i/><i/></span><small>skanda-paniyaram.vercel.app</small><a href="https://skanda-paniyaram.vercel.app" target="_blank" rel="noreferrer">OPEN ↗</a></div>
+            <iframe src="https://skanda-paniyaram.vercel.app/demo" title="Skanda Paniyaram Cafe website preview" loading="lazy" allow="clipboard-read; clipboard-write; fullscreen" />
           </div>
-          <p className="live-project-note">Automatic walkthrough of live cafe menu data: menu → cart → checkout → UPI screen. This is a safe demo only; it does not create an order or process a payment. Open the real website to place an order.</p>
         </div>
       </section>
 
