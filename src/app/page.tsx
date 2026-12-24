@@ -83,7 +83,7 @@ export default function Home() {
         <div className="depth-light-streak depth-light-streak-two"/>
       </div>
       <header className="site-header">
-        <a href="#home" className="brand" onClick={closeMenu}><span className="brand-mark">V</span><span>VAIRAVASAMY</span></a>
+        <a href="#home" className="brand" onClick={closeMenu}><span className="brand-mark">M</span><span>MYQORA</span></a>
         <button className="mobile-toggle" aria-label="Toggle navigation" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <Menu />}</button>
         <nav className={menuOpen ? "nav nav-open" : "nav"}>
           {[["Home","#home"],["About","#about"],["Skills","#skills"],["Projects","#projects"],["GitHub","#github"],["Education","#education"],["Contact","#contact"]].map(([label,href]) => <a key={label} href={href} onClick={closeMenu}>{label}</a>)}
@@ -193,7 +193,7 @@ export default function Home() {
           <form className="contact-form" onSubmit={handleContact}><label>Your name<input name="name" required placeholder="Enter your name"/></label><label>Your email<input name="email" type="email" required placeholder="you@example.com"/></label><label>Your message<textarea name="message" required rows={5} placeholder="Tell me about your idea…"/></label><button className="button button-primary" type="submit">Send message <Send size={16}/></button><small>Opens your email app with the message ready to send.</small></form>
         </div>
       </section>
-      <footer className="footer section-wrap"><a href="#home" className="brand"><span className="brand-mark">V</span><span>VAIRAVASAMY</span></a><span>Designed &amp; built with curiosity.</span><span>© 2026 VAIRAVASAMY R.</span></footer>
+      <footer className="footer section-wrap"><a href="#home" className="brand"><span className="brand-mark">M</span><span>MYQORA</span></a><span>Designed &amp; built with curiosity.</span><span>© 2026 MYQORA</span></footer>
     </main>
   );
 }
