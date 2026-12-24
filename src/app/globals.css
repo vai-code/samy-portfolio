@@ -2025,3 +2025,48 @@ main{
   .process-core,.process-float{animation:none!important}
   .process-step{transition:none!important}
 }
+
+
+/* Full-page MYQORA services universe — subtle 3D service panels */
+.depth-scene .service-backdrop{
+  position:absolute;z-index:0;display:flex;align-items:center;gap:12px;
+  min-width:205px;padding:15px 17px;border:1px solid rgba(108,99,255,.24);
+  border-radius:15px;color:rgba(46,196,182,.82);
+  background:linear-gradient(135deg,rgba(25,37,60,.56),rgba(18,24,38,.32));
+  box-shadow:0 18px 48px rgba(0,0,0,.12),inset 0 1px rgba(248,250,252,.08),0 0 30px rgba(108,99,255,.07);
+  backdrop-filter:blur(5px);transform-style:preserve-3d;
+  opacity:.56;pointer-events:none;animation:serviceBackdropFloat 10s ease-in-out infinite;
+}
+.depth-scene .service-backdrop svg{flex:none;color:#2EC4B6;filter:drop-shadow(0 0 9px rgba(46,196,182,.42))}
+.depth-scene .service-backdrop span{color:rgba(248,250,252,.82);font:700 9px 'DM Mono',monospace;letter-spacing:1.15px;white-space:nowrap}
+.depth-scene .service-backdrop small{margin-left:auto;color:rgba(108,99,255,.9);font:700 9px 'DM Mono',monospace}
+.service-backdrop-web{top:20%;left:3%;transform:rotateY(18deg) rotateX(7deg);animation-delay:-1s!important}
+.service-backdrop-ai{top:42%;right:3%;transform:rotateY(-18deg) rotateX(8deg);animation-delay:-3s!important}
+.service-backdrop-app{top:68%;left:5%;transform:rotateY(16deg) rotateX(-7deg);animation-delay:-5s!important}
+.service-backdrop-ux{top:83%;right:7%;transform:rotateY(-16deg) rotateX(-7deg);animation-delay:-7s!important}
+.service-backdrop-digital{top:7%;right:13%;transform:rotateY(-14deg) rotateX(7deg);animation-delay:-4s!important}
+@keyframes serviceBackdropFloat{
+  0%,100%{translate:0 0;filter:brightness(.92)}
+  50%{translate:0 -13px;filter:brightness(1.14)}
+}
+@media(max-width:900px){
+  .depth-scene .service-backdrop{min-width:unset;padding:11px 12px;gap:8px;opacity:.34}
+  .depth-scene .service-backdrop span{font-size:8px}
+  .service-backdrop-web{left:-28px;top:19%}
+  .service-backdrop-ai{right:-30px;top:39%}
+  .service-backdrop-app{left:-32px;top:65%}
+  .service-backdrop-ux{right:-35px;top:82%}
+  .service-backdrop-digital{right:-22px;top:8%}
+}
+@media(max-width:600px){
+  .depth-scene .service-backdrop{padding:9px;border-radius:11px;opacity:.22;gap:6px}
+  .depth-scene .service-backdrop svg{width:16px;height:16px}
+  .depth-scene .service-backdrop span{font-size:7px;letter-spacing:.5px}
+  .depth-scene .service-backdrop small{display:none}
+  .service-backdrop-web{left:-75px;top:23%}
+  .service-backdrop-ai{right:-80px;top:43%}
+  .service-backdrop-app{left:-80px;top:68%}
+  .service-backdrop-ux{right:-86px;top:84%}
+  .service-backdrop-digital{right:-70px;top:9%}
+}
+@media(prefers-reduced-motion:reduce){.depth-scene .service-backdrop{animation:none!important}}
