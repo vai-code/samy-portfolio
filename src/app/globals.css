@@ -1066,3 +1066,58 @@ main::before{
 .contact-form input:focus,.contact-form textarea:focus{border-color:#c6a6ff;box-shadow:0 0 0 3px #a56aff2b}
 .footer{border-top-color:#b99aff30;color:#a89abf}
 @media(max-width:800px){.nav{background:#100b1df7}}
+
+
+/* Royal Purple 3D environment color correction */
+.depth-scene{opacity:.72}
+.depth-grid{
+  background-image:linear-gradient(rgba(190,158,245,.22) 1px,transparent 1px),linear-gradient(90deg,rgba(190,158,245,.22) 1px,transparent 1px);
+  filter:drop-shadow(0 0 10px #8f5bd522);
+}
+.depth-cube i{
+  border-color:rgba(196,165,255,.5);
+  background:linear-gradient(135deg,rgba(132,75,190,.16),rgba(205,190,232,.035));
+  box-shadow:inset 0 0 34px rgba(157,105,218,.13),0 0 28px rgba(157,105,218,.12);
+}
+.depth-cube-two i{
+  border-color:rgba(218,202,246,.42);
+  background:linear-gradient(135deg,rgba(166,130,211,.15),rgba(95,66,135,.035));
+}
+.depth-orb{
+  background:radial-gradient(circle at 32% 28%,rgba(237,224,255,.58),rgba(164,113,224,.28) 22%,rgba(76,42,119,.14) 55%,transparent 72%);
+  box-shadow:inset -16px -20px 45px rgba(0,0,0,.3),0 0 55px rgba(153,91,215,.2);
+}
+.depth-orb-one{box-shadow:inset -18px -24px 50px rgba(0,0,0,.34),0 0 75px rgba(153,91,215,.28)}
+.depth-ring,.depth-ring-one,.depth-ring-two{
+  border-color:rgba(195,165,245,.34);
+  box-shadow:0 0 38px rgba(153,91,215,.14),inset 0 0 35px rgba(153,91,215,.09);
+}
+.depth-globe,.depth-globe:before,.depth-globe:after,.depth-globe i{
+  border-color:rgba(207,187,242,.4);
+}
+.depth-globe{box-shadow:inset -20px -20px 55px #0007,0 0 65px #9b65d933}
+.depth-prism i{
+  border-bottom-color:rgba(164,119,218,.15);
+  filter:drop-shadow(0 0 16px rgba(164,119,218,.24));
+}
+.depth-prism{filter:drop-shadow(0 0 28px rgba(164,119,218,.2))}
+.depth-light-streak{opacity:.28;filter:hue-rotate(32deg) saturate(.7)}
+.ambient-one{background:#7135a8}
+.ambient-two{background:#493078}
+.art-glow{background:#9255cf;opacity:.25}
+.orbit{border-color:rgba(195,165,245,.25)}
+.orbit-b{border-color:rgba(210,190,240,.2)}
+.code-window{
+  background:linear-gradient(140deg,#2b1d42ed,#120c20f5);
+  border-color:rgba(194,164,241,.42);
+  box-shadow:0 35px 80px #0009,0 0 45px #9255cf30;
+}
+.window-top{border-bottom-color:rgba(190,166,239,.2)}
+.cursor-block{background:#c3a5f5}
+.float-card{
+  background:#1b112beF;
+  border-color:rgba(195,165,245,.3);
+}
+.float-icon{background:#392453;color:#d0b6ff}
+.art-base{background:linear-gradient(90deg,transparent,#8f63b455,transparent);border-top-color:#c2a4ef55}
+.base-line{background:#c2a4ef66}
