@@ -556,3 +556,110 @@ main{isolation:isolate}
   .skills-panel:before,.skill-meter i{animation:none!important}
   .skill-card,.skill-icon{transition:none!important}
 }
+
+
+/* About section — premium glass layout */
+.about{
+  position:relative;
+  isolation:isolate;
+  align-items:start;
+}
+.about::before{
+  content:"";
+  position:absolute;
+  width:340px;
+  height:340px;
+  right:2%;
+  top:12%;
+  border-radius:50%;
+  background:radial-gradient(circle,#3285d51c 0%,#3285d500 70%);
+  filter:blur(8px);
+  pointer-events:none;
+  z-index:-1;
+}
+.about .section-heading{
+  position:relative;
+  padding:28px 26px;
+  border:1px solid #6ca9ed26;
+  border-radius:14px;
+  background:linear-gradient(145deg,#14243aab,#0b1525c9);
+  box-shadow:inset 0 1px #ffffff0a,0 20px 55px #0003;
+  transform-style:preserve-3d;
+  transition:transform .35s ease,border-color .35s ease,box-shadow .35s ease;
+}
+.about .section-heading:hover{
+  transform:perspective(900px) rotateY(-3deg) translateY(-4px);
+  border-color:#65aaf05c;
+  box-shadow:inset 0 1px #ffffff12,0 25px 65px #0005,0 0 32px #368de51a;
+}
+.about .section-heading h2{
+  text-wrap:balance;
+}
+.about-content{
+  position:relative;
+  padding:28px 30px 26px;
+  border:1px solid #6ca9ed26;
+  border-radius:14px;
+  background:linear-gradient(145deg,#122139d9,#0b1423ed);
+  box-shadow:inset 0 1px #ffffff0a,0 20px 55px #0003;
+  overflow:hidden;
+  transition:transform .35s ease,border-color .35s ease,box-shadow .35s ease;
+}
+.about-content::after{
+  content:"";
+  position:absolute;
+  width:150px;
+  height:150px;
+  right:-70px;
+  bottom:-85px;
+  border:1px solid #65aaf02b;
+  border-radius:50%;
+  box-shadow:0 0 0 18px #65aaf00a,0 0 0 38px #65aaf008;
+  pointer-events:none;
+}
+.about-content:hover{
+  transform:translateY(-4px);
+  border-color:#65aaf05c;
+  box-shadow:inset 0 1px #ffffff12,0 25px 65px #0005,0 0 32px #368de51a;
+}
+.about-content .about-lead{
+  position:relative;
+  z-index:1;
+  font-size:clamp(19px,2vw,23px);
+  line-height:1.55;
+  background:linear-gradient(100deg,#f0f6ff 10%,#a9d3ff 90%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+.about-content .body-copy{
+  position:relative;
+  z-index:1;
+  max-width:620px;
+  line-height:1.95;
+}
+.about-pills{
+  position:relative;
+  z-index:1;
+  gap:10px;
+  margin-top:28px;
+}
+.about-pills span{
+  background:#132640a8;
+  border-color:#568acb42;
+  color:#c0d7f4;
+  transition:transform .25s ease,border-color .25s ease,background .25s ease;
+}
+.about-pills span:hover{
+  transform:translateY(-3px);
+  border-color:#70b7ff9c;
+  background:#1a3555;
+}
+@media(max-width:800px){
+  .about .section-heading{padding:23px 21px}
+  .about-content{padding:24px 21px}
+  .about .section-heading:hover,.about-content:hover{transform:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .about .section-heading,.about-content,.about-pills span{transition:none}
+}
