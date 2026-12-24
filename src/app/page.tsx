@@ -86,7 +86,7 @@ export default function Home() {
         <a href="#home" className="brand" onClick={closeMenu}><span className="brand-mark">M</span><span>MYQORA</span></a>
         <button className="mobile-toggle" aria-label="Toggle navigation" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <Menu />}</button>
         <nav className={menuOpen ? "nav nav-open" : "nav"}>
-          {[["Home","#home"],["About","#about"],["Services","#services"],["Skills","#skills"],["Projects","#projects"],["GitHub","#github"],["Education","#education"],["Contact","#contact"]].map(([label,href]) => <a key={label} href={href} onClick={closeMenu}>{label}</a>)}
+          {[["Home","#home"],["About Me","#about"],["About MYQORA","#about-myqora"],["Services","#services"],["Skills","#skills"],["Projects","#projects"],["GitHub","#github"],["Education","#education"],["Contact","#contact"]].map(([label,href]) => <a key={label} href={href} onClick={closeMenu}>{label}</a>)}
           <a className="nav-cta" href="#contact" onClick={closeMenu}>Let&apos;s talk <ArrowUpRight size={15}/></a>
         </nav>
       </header>
@@ -120,6 +120,22 @@ export default function Home() {
           <p className="about-lead">Hello! I&apos;m Vairavasamy, a third-year B.Tech Artificial Intelligence and Data Science student at Jeppiaar Institute of Technology.</p>
           <p className="body-copy">I am interested in web development, modern technology, and practical AI. I like turning ideas into useful digital experiences, learning new tools through hands-on work, and improving projects step by step. My current focus is strengthening my development skills and building projects that solve everyday problems.</p>
           <div className="about-pills"><span><Code2 size={14}/> Learn by building</span><span><Sparkles size={14}/> Curious about AI</span><span><Layers3 size={14}/> Product-focused</span></div>
+        </div>
+      </section>
+
+      <section className="about-myqora section-wrap" id="about-myqora">
+        <div className="section-heading">
+          <span className="section-index">02 / ABOUT MYQORA</span>
+          <h2>Technology with<br/><span>purpose &amp; clarity.</span></h2>
+        </div>
+        <div className="myqora-about-content">
+          <p className="myqora-about-lead">MYQORA is an emerging digital brand focused on turning thoughtful ideas into useful digital experiences.</p>
+          <p className="body-copy">We explore the space where design, web technology, software, and artificial intelligence meet. Our goal is to keep digital experiences clear, practical, and centred around the people who use them.</p>
+          <div className="myqora-pillars">
+            <article><span>OUR VISION</span><h3>Make digital feel meaningful.</h3><p>To create simple, thoughtful digital experiences that help ideas move forward.</p></article>
+            <article><span>OUR MISSION</span><h3>Turn ideas into useful solutions.</h3><p>To explore modern technology and shape it into accessible, purposeful products.</p></article>
+            <article><span>OUR APPROACH</span><h3>Clarity at every step.</h3><p>Listen carefully, design with intention, build practically, and keep improving.</p></article>
+          </div>
         </div>
       </section>
 
